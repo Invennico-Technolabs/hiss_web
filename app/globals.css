@@ -1,0 +1,19 @@
+@import url("https://api.fontshare.com/v2/css?f[]=aspekta@400,450,500,550,600,700,850&display=swap");
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Aspekta", Arial, Helvetica, sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Aspekta", Arial, Helvetica, sans-serif;
+}

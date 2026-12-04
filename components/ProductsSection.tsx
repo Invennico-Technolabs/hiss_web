@@ -650,7 +650,7 @@ export default function ProductsSection() {
               </div>
 
               <Link
-                href="/under-construction"
+                href="/solutions/intelligent-planning"
                 className="mt-8 inline-flex w-fit items-center gap-2.5 text-[16px] font-medium leading-[24px] tracking-[0.01em] text-[#008FDB] transition-opacity hover:opacity-80"
               >
                 <span>Explore Intelligent Planning</span>

@@ -67,7 +67,7 @@ export default function Footer() {
   return (
     <footer className="w-full bg-white px-2 pb-2 sm:px-4 sm:pb-4">
       <div className="mx-auto flex w-full max-w-[1888px] flex-col justify-center rounded-[20px] bg-[#F1F5F8] sm:rounded-[24px] lg:min-h-[581px]">
-        <div className="mx-auto flex w-full max-w-[1440px] flex-col justify-between px-6 py-12 sm:px-10 sm:py-16 lg:min-h-[421px] lg:px-0 lg:py-0">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-col justify-between px-6 py-12 sm:px-10 sm:py-16 lg:min-h-[421px] lg:px-12 lg:py-16">
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
             {FOOTER_COLUMNS.map((column) => (
               <div key={column.title}>

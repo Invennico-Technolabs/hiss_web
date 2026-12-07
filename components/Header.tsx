@@ -28,7 +28,7 @@ const PRODUCT_ITEMS = [
     label: "ASSET INTELLIGENCE",
     description: "Connect assets, maintainance and operational informations.",
     icon: "/images/asset-intelligence-icon.png",
-    href: "/under-construction?page=Asset+Intelligence",
+    href: "/solutions/asset-intelligence",
   },
   {
     label: "BESPOKE SOLUTIONS",

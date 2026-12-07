@@ -7,6 +7,7 @@ export interface PlanningPillar {
   title: string;
   description: string;
   icon?: string;
+  iconNode?: ReactNode;
 }
 
 interface SmarterPlanningSectionProps {
@@ -59,10 +60,10 @@ export default function SmarterPlanningSection({
     <section className="w-full bg-white py-16 sm:py-20 lg:py-24">
       <div className="mx-auto w-full max-w-[1442px] px-6 sm:px-10 lg:px-12">
         <div
-          className={`grid grid-cols-1 lg:min-h-[1113px] lg:grid-cols-12 ${
+          className={`grid grid-cols-1 lg:grid-cols-12 ${
             bordered
               ? "gap-0 rounded-[20px] border border-[#E5E7EB]"
-              : "gap-12 lg:gap-16"
+              : "gap-12 lg:min-h-[1113px] lg:gap-16"
           }`}
         >
           <div
@@ -145,6 +146,7 @@ export default function SmarterPlanningSection({
                     className="h-12 w-12 object-contain"
                   />
                 )}
+                {pillar.iconNode}
                 {pillar.number && (
                   <p className="text-[28px] font-normal leading-none text-[#CBD5E1] sm:text-[32px]">
                     {pillar.number}

@@ -96,16 +96,16 @@ export default function Footer() {
               <ul className="mt-5 space-y-3.5">
                 <li>
                   <a
-                    href="mailto:support@hiss.com"
+                    href="mailto:enquiries@hisstech.co"
                     className="inline-flex items-center gap-2.5 text-[16px] font-normal leading-[28px] tracking-[0.01em] text-[#656C75] transition-colors hover:text-[#061426] sm:text-[18px]"
                   >
                     <Mail className="h-4 w-4 shrink-0 text-[#656C75]" />
-                    <span>support@hiss.com</span>
+                    <span>enquiries@hisstech.co</span>
                   </a>
                 </li>
                 <li className="inline-flex items-start gap-2.5 text-[16px] font-normal leading-[28px] tracking-[0.01em] text-[#656C75] sm:text-[18px]">
                   <MapPin className="mt-1.5 h-4 w-4 shrink-0 text-[#656C75]" />
-                  <span>AL Dorado, Abu Dhabi, UAE 20UE14</span>
+                  <span>Leeds, United Kingdom</span>
                 </li>
               </ul>
 

@@ -1,6 +1,26 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
+import { CheckCircle2 } from "lucide-react";
 
-const INDEX_CARDS = [
+export interface DifferentiatorCard {
+  eyebrow: string;
+  title: string;
+  bg: string;
+  icon?: string;
+  iconNode?: ReactNode;
+  paragraphs?: string[];
+  bullets?: string[];
+  objective?: string;
+}
+
+interface DifferentiatorSectionProps {
+  eyebrow?: string;
+  heading?: ReactNode;
+  description?: ReactNode;
+  cards?: DifferentiatorCard[];
+}
+
+const INDEX_CARDS: DifferentiatorCard[] = [
   {
     eyebrow: "Fatigue Impact Index",
     title: "Understanding the Fatigue Demands of Work.",
@@ -27,10 +47,15 @@ const INDEX_CARDS = [
   },
 ];
 
-export default function DifferentiatorSection() {
+export default function DifferentiatorSection({
+  eyebrow = "What Makes HISS Different",
+  heading,
+  description,
+  cards = INDEX_CARDS,
+}: DifferentiatorSectionProps) {
   return (
     <section className="w-full bg-white py-16 sm:py-20 lg:py-24">
-      <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:min-h-[817px] lg:px-12">
+      <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-12">
         <div className="flex items-center gap-2.5">
           <span
             className="inline-block h-2 w-2 rotate-45 bg-[#008FDB]"
@@ -38,47 +63,59 @@ export default function DifferentiatorSection() {
           />
           <span className="h-px w-8 bg-[#008FDB]" aria-hidden="true" />
           <span className="text-[16px] font-[450] uppercase leading-[26px] tracking-[0.15em] text-[#061426]">
-            What Makes HISS Different
+            {eyebrow}
           </span>
         </div>
 
         <h2 className="mt-4 text-3xl font-[450] leading-[1.2] tracking-[0.01em] text-[#0B1220] sm:text-4xl lg:text-[40px] lg:leading-[64px]">
-          We Don&apos;t Just Assess the Workforce. We{" "}
-          <span className="text-[#008FDB]">Assess the Work</span>.
+          {heading ?? (
+            <>
+              We Don&apos;t Just Assess the Workforce. We{" "}
+              <span className="text-[#008FDB]">Assess the Work</span>.
+            </>
+          )}
         </h2>
 
         <div className="mt-4 space-y-3 text-[16px] font-normal leading-[26px] tracking-[0.01em] text-[#656C75]">
-          <p>
-            Traditional planning systems frequently focus on availability,
-            qualifications, shift lengths and working-hour compliance. These are
-            important considerations, but they don&apos;t tell the whole story.
-            Two people may work identical hours while undertaking activities with
-            very different physical, cognitive and safety-critical demands.
-          </p>
-          <p>
-            At HISS, we believe those differences matter. Our approach
-            introduces task-based fatigue and competency intelligence into
-            resource planning.
-            <br />
-            We consider the demands and risks of individual activities to
-            provide additional information for planning decisions.
-          </p>
+          {description ?? (
+            <>
+              <p>
+                Traditional planning systems frequently focus on availability,
+                qualifications, shift lengths and working-hour compliance. These
+                are important considerations, but they don&apos;t tell the whole
+                story. Two people may work identical hours while undertaking
+                activities with very different physical, cognitive and
+                safety-critical demands.
+              </p>
+              <p>
+                At HISS, we believe those differences matter. Our approach
+                introduces task-based fatigue and competency intelligence into
+                resource planning.
+                <br />
+                We consider the demands and risks of individual activities to
+                provide additional information for planning decisions.
+              </p>
+            </>
+          )}
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-2">
-          {INDEX_CARDS.map((card) => (
+          {cards.map((card) => (
             <article
               key={card.eyebrow}
               className={`flex flex-col justify-between rounded-[20px] p-7 sm:p-10 ${card.bg}`}
             >
               <div>
-                <Image
-                  src={card.icon}
-                  alt=""
-                  width={48}
-                  height={48}
-                  className="h-12 w-12 object-contain"
-                />
+                {card.icon && (
+                  <Image
+                    src={card.icon}
+                    alt=""
+                    width={48}
+                    height={48}
+                    className="h-12 w-12 object-contain"
+                  />
+                )}
+                {card.iconNode}
 
                 <p className="mt-6 text-[15px] font-medium uppercase leading-[24px] tracking-[0.04em] text-[#008FDB]">
                   {card.eyebrow}
@@ -88,21 +125,38 @@ export default function DifferentiatorSection() {
                   {card.title}
                 </h3>
 
-                <div className="mt-4 space-y-4 text-[16px] font-normal leading-[26px] tracking-[0.01em] text-[#656C75]">
-                  {card.paragraphs.map((text) => (
-                    <p key={text}>{text}</p>
-                  ))}
-                </div>
+                {card.paragraphs && card.paragraphs.length > 0 && (
+                  <div className="mt-4 space-y-4 text-[16px] font-normal leading-[26px] tracking-[0.01em] text-[#656C75]">
+                    {card.paragraphs.map((text) => (
+                      <p key={text}>{text}</p>
+                    ))}
+                  </div>
+                )}
+
+                {card.bullets && card.bullets.length > 0 && (
+                  <ul className="mt-5 space-y-3">
+                    {card.bullets.map((bullet) => (
+                      <li key={bullet} className="flex items-start gap-3">
+                        <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 stroke-[1.6] text-[#008FDB]" />
+                        <span className="text-[15px] font-normal leading-[24px] tracking-[0.01em] text-[#656C75] sm:text-[16px]">
+                          {bullet}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
 
-              <div className="mt-8">
-                <p className="text-[16px] font-medium leading-[26px] text-[#008FDB]">
-                  The objective:
-                </p>
-                <p className="mt-1.5 text-[16px] font-normal leading-[26px] tracking-[0.01em] text-[#656C75]">
-                  {card.objective}
-                </p>
-              </div>
+              {card.objective && (
+                <div className="mt-8">
+                  <p className="text-[16px] font-medium leading-[26px] text-[#008FDB]">
+                    The objective:
+                  </p>
+                  <p className="mt-1.5 text-[16px] font-normal leading-[26px] tracking-[0.01em] text-[#656C75]">
+                    {card.objective}
+                  </p>
+                </div>
+              )}
             </article>
           ))}
         </div>

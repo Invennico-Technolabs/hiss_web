@@ -16,7 +16,7 @@ const PHILOSOPHY_SOLUTIONS = [
   {
     label: "Asset Intelligence",
     icon: "/images/asset-intelligence-icon.png",
-    href: "/under-construction?page=Asset+Intelligence",
+    href: "/solutions/asset-intelligence",
   },
 ];
 

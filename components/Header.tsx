@@ -13,7 +13,7 @@ const NAV_ITEMS = [
     hasDropdown: true,
   },
   { label: "Services", href: "/services" },
-  { label: "Case Studies", href: "/under-construction?page=Case+Studies" },
+  { label: "Case Studies", href: "/case-studies" },
   { label: "Contact", href: "/under-construction?page=Contact" },
 ];
 

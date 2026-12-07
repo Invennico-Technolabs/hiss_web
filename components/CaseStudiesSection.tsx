@@ -1,13 +1,24 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
-interface CaseStudy {
+export interface CaseStudy {
   title: string;
   image: string;
   alt: string;
   cardBg: string;
   imageFirst: boolean;
+  tags?: string[];
+}
+
+interface CaseStudiesSectionProps {
+  eyebrow?: string;
+  heading?: ReactNode;
+  description?: ReactNode | null;
+  bgClassName?: string;
+  maxWidthClass?: string;
+  studies?: CaseStudy[];
 }
 
 const CASE_STUDIES: CaseStudy[] = [
@@ -44,6 +55,22 @@ function CaseStudyRow({ study }: { study: CaseStudy }) {
         sizes="(max-width: 1024px) 100vw, 840px"
         className="object-cover object-center"
       />
+      {study.tags && study.tags.length > 0 && (
+        <div
+          className={`absolute bottom-5 z-10 flex flex-wrap gap-2 ${
+            study.imageFirst ? "left-5" : "right-5 justify-end"
+          }`}
+        >
+          {study.tags.map((tag) => (
+            <span
+              key={tag}
+              className="rounded-md bg-white px-3 py-1.5 text-[11px] font-medium uppercase leading-none tracking-[0.06em] text-[#061426] shadow-xs"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+      )}
     </div>
   );
 
@@ -82,13 +109,33 @@ function CaseStudyRow({ study }: { study: CaseStudy }) {
   );
 }
 
-export default function CaseStudiesSection() {
+export default function CaseStudiesSection({
+  eyebrow = "Case Studies",
+  heading,
+  description,
+  bgClassName = "bg-[#F4F7FA]",
+  maxWidthClass = "max-w-[1664px] px-6 sm:px-10 lg:px-12",
+  studies = CASE_STUDIES,
+}: CaseStudiesSectionProps) {
+  const defaultDescription = (
+    <>
+      Our experience spans complex operational environments, intelligent
+      software and practical technology solutions.
+      <br />
+      Discover examples of the challenges and technologies that shape our
+      approach.
+    </>
+  );
+
+  const resolvedDescription =
+    description === undefined ? defaultDescription : description;
+
   return (
     <section
       id="case-studies"
-      className="w-full bg-[#F4F7FA] py-16 sm:py-20 lg:py-24"
+      className={`w-full py-16 sm:py-20 lg:py-24 ${bgClassName}`}
     >
-      <div className="mx-auto w-full max-w-[1664px] px-6 sm:px-10 lg:px-12">
+      <div className={`mx-auto w-full ${maxWidthClass}`}>
         <div className="flex items-center gap-2.5">
           <span
             className="inline-block h-2 w-2 rotate-45 bg-[#008FDB]"
@@ -96,29 +143,31 @@ export default function CaseStudiesSection() {
           />
           <span className="h-px w-8 bg-[#008FDB]" aria-hidden="true" />
           <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#111827]">
-            Case Studies
+            {eyebrow}
           </span>
         </div>
 
         <h2 className="mt-4 text-3xl font-[450] leading-[1.2] tracking-[0.01em] text-[#0B1220] sm:text-4xl lg:text-[48px] lg:leading-[70px]">
-          Exploring Challenges. Creating{" "}
-          <span className="text-[#008FDB]">Solutions</span>.
+          {heading ?? (
+            <>
+              Exploring Challenges. Creating{" "}
+              <span className="text-[#008FDB]">Solutions</span>.
+            </>
+          )}
         </h2>
 
-        <p className="mt-4 max-w-[780px] text-[16px] font-normal leading-[26px] tracking-[0.01em] text-[#656C75]">
-          Our experience spans complex operational environments, intelligent
-          software and practical technology solutions.
-          <br />
-          Discover examples of the challenges and technologies that shape our
-          approach.
-        </p>
+        {resolvedDescription !== null && (
+          <p className="mt-4 max-w-[780px] text-[16px] font-normal leading-[26px] tracking-[0.01em] text-[#656C75]">
+            {resolvedDescription}
+          </p>
+        )}
 
-          <div className="mt-10 flex flex-col gap-4">
-            {CASE_STUDIES.map((study) => (
-              <CaseStudyRow key={study.title} study={study} />
-            ))}
-          </div>
+        <div className="mt-10 flex flex-col gap-4">
+          {studies.map((study) => (
+            <CaseStudyRow key={study.title} study={study} />
+          ))}
         </div>
+      </div>
     </section>
   );
 }

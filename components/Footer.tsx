@@ -28,7 +28,7 @@ const FOOTER_COLUMNS = [
     title: "Platform",
     links: [
       { label: "OPAS – Asset Intelligence", href: "/under-construction" },
-      { label: "Case Studies", href: "/under-construction" },
+      { label: "Case Studies", href: "/case-studies" },
       { label: "Request a Walkthrough", href: "/under-construction" },
     ],
   },

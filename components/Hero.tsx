@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import Header from "@/components/Header";
 
 interface HeroProps {
@@ -10,12 +10,16 @@ interface HeroProps {
   backgroundImage?: string;
   eyebrow?: string;
   title?: ReactNode;
+  subtitle?: string;
   showTagline?: boolean;
   description?: string;
+  showActions?: boolean;
   primaryCtaLabel?: string;
   primaryCtaHref?: string;
   secondaryCtaLabel?: string;
   secondaryCtaHref?: string;
+  scrollDownHref?: string;
+  heightClass?: string;
   layout?: "split" | "stacked";
 }
 
@@ -25,12 +29,16 @@ export default function Hero({
   backgroundImage = "/images/hero-banner.webp",
   eyebrow,
   title,
+  subtitle,
   showTagline = true,
   description = "We create intelligent, adaptable software solutions that help organisations plan smarter, understand performance and solve complex operational challenges. Built around your people. Designed for your environment.",
+  showActions = true,
   primaryCtaLabel = "Explore Our Products",
   primaryCtaHref = "/under-construction",
   secondaryCtaLabel = "Talk to HISS",
   secondaryCtaHref = "/under-construction",
+  scrollDownHref,
+  heightClass = "lg:h-[calc(100vh-32px)] lg:min-h-[680px] lg:max-h-[1048px]",
   layout = "split",
 }: HeroProps) {
   const actionsBlock = (
@@ -61,7 +69,9 @@ export default function Hero({
         showHeader ? "p-2 sm:p-4" : "px-2 pb-2 sm:px-4 sm:pb-4"
       }`}
     >
-      <div className="relative mx-auto flex min-h-[640px] w-full max-w-[1888px] flex-col justify-between overflow-hidden rounded-[20px] bg-[#0B1220] text-white sm:rounded-[24px] lg:h-[calc(100vh-32px)] lg:min-h-[680px] lg:max-h-[1048px]">
+      <div
+        className={`relative mx-auto flex min-h-[640px] w-full max-w-[1888px] flex-col justify-between overflow-hidden rounded-[20px] bg-[#0B1220] text-white sm:rounded-[24px] ${heightClass}`}
+      >
         <Image
           src={backgroundImage}
           alt="HISS industrial operations aerial view"
@@ -82,24 +92,42 @@ export default function Hero({
 
         <div className="relative z-10 px-5 pb-10 pt-16 sm:px-8 sm:pb-14 lg:px-12 lg:pb-16 xl:px-20 xl:pb-20">
           {layout === "stacked" ? (
-            <div className="w-full max-w-[740px] lg:pb-16">
-              {eyebrow && (
-                <p className="mb-3 text-[16px] font-[450] uppercase leading-[28px] tracking-[0.02em] text-[#35B9FF] sm:text-[18px] lg:text-[20px] lg:leading-[32px]">
-                  {eyebrow}
-                </p>
-              )}
-
-              <h1 className="text-3xl font-medium leading-[1.2] tracking-[0.01em] text-white sm:text-4xl lg:text-[44px] lg:leading-[70px]">
-                {title ?? (
-                  <>
-                    We Think Differently.
-                    <br />
-                    We Act Accordingly.
-                  </>
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:pb-10">
+              <div className="w-full max-w-[780px]">
+                {eyebrow && (
+                  <p className="mb-3 text-[16px] font-[450] uppercase leading-[28px] tracking-[0.02em] text-[#35B9FF] sm:text-[18px] lg:text-[20px] lg:leading-[32px]">
+                    {eyebrow}
+                  </p>
                 )}
-              </h1>
 
-              {actionsBlock}
+                <h1 className="text-3xl font-medium leading-[1.2] tracking-[0.01em] text-white sm:text-4xl lg:text-[44px] lg:leading-[70px]">
+                  {title ?? (
+                    <>
+                      We Think Differently.
+                      <br />
+                      We Act Accordingly.
+                    </>
+                  )}
+                </h1>
+
+                {subtitle && (
+                  <p className="mt-4 text-[16px] font-normal leading-[26px] tracking-[0.01em] text-white/90 sm:text-[18px]">
+                    {subtitle}
+                  </p>
+                )}
+
+                {showActions && actionsBlock}
+              </div>
+
+              {scrollDownHref && (
+                <Link
+                  href={scrollDownHref}
+                  className="inline-flex w-fit items-center gap-2 text-[15px] font-medium text-white/90 transition-colors hover:text-[#35B9FF]"
+                >
+                  <span>Scroll Down</span>
+                  <ArrowDown className="h-4 w-4" />
+                </Link>
+              )}
             </div>
           ) : (
             <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12">

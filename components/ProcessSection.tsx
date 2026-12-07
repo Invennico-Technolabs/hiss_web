@@ -226,15 +226,15 @@ export default function ProcessSection({
         {steps.map((step, index) => (
           <div key={step.title} className="contents">
             <article
-              className={`min-h-[255px] w-full shrink-0 rounded-[20px] bg-[#F5F6F7] p-7 transition-[margin] duration-300 sm:p-8 ${
+              className={`min-h-[238px] w-full shrink-0 rounded-[20px] bg-[#F5F6F7] p-7 transition-[margin] duration-300 sm:p-8 ${
                 isScrollableTrack ? "lg:w-[437.33px]" : "lg:flex-1"
               } ${isScrolled ? "lg:mt-0" : cardOffsets[index] ?? ""}`}
             >
               {step.icon}
-              <h3 className="mt-5 text-[22px] font-medium leading-[32px] tracking-[0.01em] text-[#061426] sm:text-[24px] sm:leading-[34px]">
+              <h3 className="mt-5 text-[22px] font-[450] leading-none tracking-normal text-[#061426] sm:text-[24px]">
                 {step.title}
               </h3>
-              <p className="mt-3 text-[15px] font-normal leading-[24px] tracking-[0.01em] text-[#656C75] sm:text-[16px]">
+              <p className="mt-3 text-[15px] font-normal leading-[26px] tracking-[0.01em] text-[#656C75] sm:text-[16px]">
                 {step.description}
               </p>
             </article>

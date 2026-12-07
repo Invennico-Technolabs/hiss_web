@@ -12,7 +12,7 @@ const NAV_ITEMS = [
     href: "/under-construction?page=Products",
     hasDropdown: true,
   },
-  { label: "Services", href: "/under-construction?page=Services" },
+  { label: "Services", href: "/services" },
   { label: "Case Studies", href: "/under-construction?page=Case+Studies" },
   { label: "Contact", href: "/under-construction?page=Contact" },
 ];

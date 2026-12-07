@@ -64,7 +64,7 @@ export default function IntelligentPlanningPage() {
 
       <IntelligentPlanningOverview />
       <PlatformSection />
-      <SmarterPlanningSection />
+      <SmarterPlanningSection bordered />
       <DifferentiatorSection />
       <ProcessSection
         eyebrow="How Intelligent Planning Works"

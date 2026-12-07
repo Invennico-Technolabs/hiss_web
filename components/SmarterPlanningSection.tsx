@@ -1,6 +1,23 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 
-const PLANNING_PILLARS = [
+export interface PlanningPillar {
+  eyebrow?: string;
+  number?: string;
+  title: string;
+  description: string;
+  icon?: string;
+}
+
+interface SmarterPlanningSectionProps {
+  eyebrow?: string;
+  heading?: ReactNode;
+  description?: ReactNode;
+  items?: PlanningPillar[];
+  bordered?: boolean;
+}
+
+const PLANNING_PILLARS: PlanningPillar[] = [
   {
     eyebrow: "Shift Planning",
     title: "Plan Around the Reality of Your Operation.",
@@ -31,12 +48,28 @@ const PLANNING_PILLARS = [
   },
 ];
 
-export default function SmarterPlanningSection() {
+export default function SmarterPlanningSection({
+  eyebrow = "Smarter Resource Planning",
+  heading,
+  description,
+  items = PLANNING_PILLARS,
+  bordered = false,
+}: SmarterPlanningSectionProps) {
   return (
     <section className="w-full bg-white py-16 sm:py-20 lg:py-24">
       <div className="mx-auto w-full max-w-[1442px] px-6 sm:px-10 lg:px-12">
-        <div className="grid grid-cols-1 gap-12 lg:min-h-[1113px] lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
+        <div
+          className={`grid grid-cols-1 lg:min-h-[1113px] lg:grid-cols-12 ${
+            bordered
+              ? "gap-0 rounded-[20px] border border-[#E5E7EB]"
+              : "gap-12 lg:gap-16"
+          }`}
+        >
+          <div
+            className={`lg:col-span-5 ${
+              bordered ? "border-b border-[#E5E7EB] p-8 sm:p-10 lg:border-b-0 lg:p-12" : ""
+            }`}
+          >
             <div className="lg:sticky lg:top-28">
               <div className="flex items-center gap-2.5">
                 <span
@@ -45,55 +78,84 @@ export default function SmarterPlanningSection() {
                 />
                 <span className="h-px w-8 bg-[#008FDB]" aria-hidden="true" />
                 <span className="text-[16px] font-[450] uppercase leading-[26px] tracking-[0.15em] text-[#061426]">
-                  Smarter Resource Planning
+                  {eyebrow}
                 </span>
               </div>
 
               <h2 className="mt-5 text-3xl font-[450] leading-[1.2] tracking-[0.01em] text-[#0B1220] sm:text-4xl lg:text-[40px] lg:leading-[64px]">
-                Smarter Resource
-                <br />
-                Planning. Built Around
-                <br />
-                Your <span className="text-[#008FDB]">Operation</span>.
+                {heading ?? (
+                  <>
+                    Smarter Resource
+                    <br />
+                    Planning. Built Around
+                    <br />
+                    Your <span className="text-[#008FDB]">Operation</span>.
+                  </>
+                )}
               </h2>
 
               <div className="mt-6 space-y-5 text-[16px] font-normal leading-[26px] tracking-[0.01em] text-[#656C75]">
-                <p>
-                  Planning in safety-critical environments involves much more
-                  than allocating people to shifts.
-                  <br />
-                  Organisations must consider workforce availability,
-                  competencies, working patterns, operational demands and the
-                  risks associated with individual activities.
-                </p>
-                <p>
-                  Too often, this information is fragmented across spreadsheets,
-                  systems and departments. HISS Intelligent Planning is designed
-                  to bring these considerations together.
-                </p>
-                <p>
-                  By connecting information about people with information about
-                  the work being performed, our approach supports
-                  better-informed decisions before work begins.
-                </p>
+                {description ?? (
+                  <>
+                    <p>
+                      Planning in safety-critical environments involves much
+                      more than allocating people to shifts.
+                      <br />
+                      Organisations must consider workforce availability,
+                      competencies, working patterns, operational demands and
+                      the risks associated with individual activities.
+                    </p>
+                    <p>
+                      Too often, this information is fragmented across
+                      spreadsheets, systems and departments. HISS Intelligent
+                      Planning is designed to bring these considerations
+                      together.
+                    </p>
+                    <p>
+                      By connecting information about people with information
+                      about the work being performed, our approach supports
+                      better-informed decisions before work begins.
+                    </p>
+                  </>
+                )}
               </div>
             </div>
           </div>
 
-          <div className="divide-y divide-[#E5E7EB] border-l-0 lg:col-span-7 lg:border-l lg:border-[#E5E7EB] lg:pl-14">
-            {PLANNING_PILLARS.map((pillar) => (
-              <article key={pillar.eyebrow} className="py-9 first:pt-0 last:pb-0">
-                <Image
-                  src={pillar.icon}
-                  alt=""
-                  width={48}
-                  height={48}
-                  className="h-12 w-12 object-contain"
-                />
-                <p className="mt-5 text-[14px] font-medium uppercase leading-[22px] tracking-[0.04em] text-[#008FDB]">
-                  {pillar.eyebrow}
-                </p>
-                <h3 className="mt-2 text-[20px] font-medium leading-[34px] tracking-[0.01em] text-[#061426]">
+          <div
+            className={`divide-y divide-[#E5E7EB] border-l-0 lg:col-span-7 lg:border-l lg:border-[#E5E7EB] ${
+              bordered ? "" : "lg:pl-14"
+            }`}
+          >
+            {items.map((pillar) => (
+              <article
+                key={pillar.number ?? pillar.eyebrow ?? pillar.title}
+                className={
+                  bordered
+                    ? "px-8 py-9 sm:px-10 lg:px-12"
+                    : "py-9 first:pt-0 last:pb-0"
+                }
+              >
+                {pillar.icon && (
+                  <Image
+                    src={pillar.icon}
+                    alt=""
+                    width={48}
+                    height={48}
+                    className="h-12 w-12 object-contain"
+                  />
+                )}
+                {pillar.number && (
+                  <p className="text-[28px] font-normal leading-none text-[#CBD5E1] sm:text-[32px]">
+                    {pillar.number}
+                  </p>
+                )}
+                {pillar.eyebrow && (
+                  <p className="mt-5 text-[14px] font-medium uppercase leading-[22px] tracking-[0.04em] text-[#008FDB]">
+                    {pillar.eyebrow}
+                  </p>
+                )}
+                <h3 className="mt-4 text-[20px] font-medium leading-[34px] tracking-[0.01em] text-[#061426]">
                   {pillar.title}
                 </h3>
                 <p className="mt-2.5 text-[16px] font-normal leading-[26px] tracking-[0.01em] text-[#656C75]">

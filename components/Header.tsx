@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 
 const NAV_ITEMS = [
-  { label: "About", href: "/under-construction?page=About" },
+  { label: "About", href: "/about" },
   {
     label: "Products",
     href: "/under-construction?page=Products",
@@ -50,6 +50,7 @@ export default function Header({
   const [lang, setLang] = useState<"EN" | "AR">("EN");
   const [productsOpen, setProductsOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -112,9 +113,11 @@ export default function Header({
                   onMouseEnter={() => setProductsOpen(true)}
                   onMouseLeave={() => setProductsOpen(false)}
                 >
-                  <Link
-                    href={item.href}
-                    className={`inline-flex items-center gap-1.5 text-[16px] font-[550] leading-none tracking-[0.01em] transition-colors ${linkColor}`}
+                  <button
+                    type="button"
+                    onClick={() => setProductsOpen((prev) => !prev)}
+                    aria-expanded={productsOpen}
+                    className={`inline-flex cursor-pointer items-center gap-1.5 text-[16px] font-[550] leading-none tracking-[0.01em] transition-colors ${linkColor}`}
                   >
                     <span>{item.label}</span>
                     <ChevronDown
@@ -122,7 +125,7 @@ export default function Header({
                         productsOpen ? "rotate-180" : ""
                       }`}
                     />
-                  </Link>
+                  </button>
 
                   {productsOpen && (
                     <div className="absolute left-0 top-full pt-4">
@@ -223,17 +226,51 @@ export default function Header({
       {mobileOpen && (
         <div className="border-t border-white/10 bg-[#0b1320]/95 px-6 py-5 backdrop-blur-md lg:hidden">
           <nav className="flex flex-col gap-3" aria-label="Mobile navigation">
-            {NAV_ITEMS.map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-between py-1.5 text-sm text-white/90 hover:text-white"
-              >
-                <span>{item.label}</span>
-                {item.hasDropdown && <ChevronDown className="h-4 w-4 text-white/60" />}
-              </Link>
-            ))}
+            {NAV_ITEMS.map((item) =>
+              item.hasDropdown ? (
+                <div key={item.label} className="flex flex-col gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setMobileProductsOpen((prev) => !prev)}
+                    aria-expanded={mobileProductsOpen}
+                    className="flex items-center justify-between py-1.5 text-left text-sm text-white/90 hover:text-white"
+                  >
+                    <span>{item.label}</span>
+                    <ChevronDown
+                      className={`h-4 w-4 text-white/60 transition-transform duration-150 ${
+                        mobileProductsOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                  {mobileProductsOpen && (
+                    <div className="flex flex-col gap-2 pl-3">
+                      {PRODUCT_ITEMS.map((sub) => (
+                        <Link
+                          key={sub.label}
+                          href={sub.href}
+                          onClick={() => {
+                            setMobileProductsOpen(false);
+                            setMobileOpen(false);
+                          }}
+                          className="py-1 text-xs font-medium tracking-wide text-white/80 hover:text-white"
+                        >
+                          {sub.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center justify-between py-1.5 text-sm text-white/90 hover:text-white"
+                >
+                  <span>{item.label}</span>
+                </Link>
+              )
+            )}
           </nav>
 
           <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-4">

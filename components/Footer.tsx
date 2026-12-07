@@ -12,7 +12,7 @@ const FOOTER_COLUMNS = [
       { label: "Who We Are", href: "/under-construction" },
       { label: "Why HISS", href: "/under-construction" },
       { label: "New & Resources", href: "/under-construction" },
-      { label: "Contact Us", href: "/under-construction" },
+      { label: "Contact Us", href: "/contact-us" },
     ],
   },
   {

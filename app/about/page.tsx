@@ -6,7 +6,6 @@ import SmarterPlanningSection, {
   type PlanningPillar,
 } from "@/components/SmarterPlanningSection";
 import PhilosophySection from "@/components/PhilosophySection";
-import CtaSection from "@/components/CtaSection";
 import Footer from "@/components/Footer";
 
 const HOW_WE_WORK_PRINCIPLES: PlanningPillar[] = [
@@ -92,7 +91,6 @@ export default function AboutPage() {
 
       <PhilosophySection />
 
-      <CtaSection />
       <Footer />
     </div>
   );

@@ -14,7 +14,7 @@ const NAV_ITEMS = [
   },
   { label: "Services", href: "/services" },
   { label: "Case Studies", href: "/case-studies" },
-  { label: "Contact", href: "/under-construction?page=Contact" },
+  { label: "Contact", href: "/contact-us" },
 ];
 
 const PRODUCT_ITEMS = [

@@ -5,7 +5,7 @@ export interface PlanningPillar {
   eyebrow?: string;
   number?: string;
   title: string;
-  description: string;
+  description: ReactNode;
   icon?: string;
   iconNode?: ReactNode;
 }
@@ -160,9 +160,9 @@ export default function SmarterPlanningSection({
                 <h3 className="mt-4 text-[20px] font-medium leading-[34px] tracking-[0.01em] text-[#061426]">
                   {pillar.title}
                 </h3>
-                <p className="mt-2.5 text-[16px] font-normal leading-[26px] tracking-[0.01em] text-[#656C75]">
+                <div className="mt-2.5 text-[16px] font-normal leading-[26px] tracking-[0.01em] text-[#656C75]">
                   {pillar.description}
-                </p>
+                </div>
               </article>
             ))}
           </div>

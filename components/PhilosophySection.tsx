@@ -11,7 +11,7 @@ const PHILOSOPHY_SOLUTIONS = [
   {
     label: "Bespoke Solutions",
     icon: "/images/bespoke-solutions-icon.svg",
-    href: "/under-construction?page=Bespoke+Solutions",
+    href: "/solutions/bespoke-solutions",
   },
   {
     label: "Asset Intelligence",

@@ -3,6 +3,17 @@
 import { useState } from "react";
 import Image from "next/image";
 
+export interface CycleDetailCard {
+  number: string;
+  title: string;
+  lead: string;
+  subtext?: string;
+}
+
+interface AssetIntelligenceCycleSectionProps {
+  customCards?: CycleDetailCard[];
+}
+
 interface CycleStep {
   number: string;
   title: string;
@@ -73,7 +84,9 @@ const CYCLE_ARCS = [
   "M 165.7 211.2 A 250 250 0 0 1 323.8 96.4",
 ];
 
-export default function AssetIntelligenceCycleSection() {
+export default function AssetIntelligenceCycleSection({
+  customCards,
+}: AssetIntelligenceCycleSectionProps = {}) {
   const [selectedNumber, setSelectedNumber] = useState<string>("01");
   const activeStep =
     CYCLE_STEPS.find((step) => step.number === selectedNumber) ?? CYCLE_STEPS[0];
@@ -265,30 +278,63 @@ export default function AssetIntelligenceCycleSection() {
           })}
         </div>
 
-        {/* Selected Step Detail Card */}
-        <div className="mx-auto mt-10 max-w-[1040px] rounded-[16px] bg-[#F7F8FA] px-7 py-7 sm:px-10 sm:py-8">
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-10">
-            <div className="shrink-0 sm:w-[200px]">
-              <p className="text-[26px] font-normal leading-none text-[#9CA3AF] sm:text-[28px]">
-                {activeStep.number}
-              </p>
-              <p className="mt-2.5 text-[18px] font-medium leading-[24px] text-[#008FDB]">
-                {activeStep.title}
-              </p>
-            </div>
+        {/* Selected Step Detail Card(s) */}
+        {customCards && customCards.length > 0 ? (
+          <div className="mx-auto mt-10 flex max-w-[1040px] flex-col gap-4">
+            {customCards.map((card) => (
+              <div
+                key={card.number}
+                className="rounded-[16px] bg-[#F7F8FA] px-7 py-7 sm:px-10 sm:py-8"
+              >
+                <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-10">
+                  <div className="shrink-0 sm:w-[220px]">
+                    <p className="text-[26px] font-normal leading-none text-[#9CA3AF] sm:text-[28px]">
+                      {card.number}
+                    </p>
+                    <p className="mt-2.5 text-[18px] font-medium leading-[24px] text-[#008FDB]">
+                      {card.title}
+                    </p>
+                  </div>
 
-            <div className="flex-1">
-              <p className="text-[16px] font-normal leading-[26px] text-[#061426] sm:text-[18px] sm:leading-[28px]">
-                {activeStep.lead}
-              </p>
-              {activeStep.subtext && (
-                <p className="mt-2.5 text-[14px] font-normal leading-[22px] text-[#656C75]">
-                  {activeStep.subtext}
+                  <div className="flex-1">
+                    <p className="text-[16px] font-normal leading-[26px] text-[#061426] sm:text-[18px] sm:leading-[28px]">
+                      {card.lead}
+                    </p>
+                    {card.subtext && (
+                      <p className="mt-2.5 text-[14px] font-normal leading-[22px] text-[#656C75]">
+                        {card.subtext}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="mx-auto mt-10 max-w-[1040px] rounded-[16px] bg-[#F7F8FA] px-7 py-7 sm:px-10 sm:py-8">
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-10">
+              <div className="shrink-0 sm:w-[200px]">
+                <p className="text-[26px] font-normal leading-none text-[#9CA3AF] sm:text-[28px]">
+                  {activeStep.number}
                 </p>
-              )}
+                <p className="mt-2.5 text-[18px] font-medium leading-[24px] text-[#008FDB]">
+                  {activeStep.title}
+                </p>
+              </div>
+
+              <div className="flex-1">
+                <p className="text-[16px] font-normal leading-[26px] text-[#061426] sm:text-[18px] sm:leading-[28px]">
+                  {activeStep.lead}
+                </p>
+                {activeStep.subtext && (
+                  <p className="mt-2.5 text-[14px] font-normal leading-[22px] text-[#656C75]">
+                    {activeStep.subtext}
+                  </p>
+                )}
+              </div>
             </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );

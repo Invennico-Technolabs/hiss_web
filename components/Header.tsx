@@ -34,7 +34,7 @@ const PRODUCT_ITEMS = [
     label: "BESPOKE SOLUTIONS",
     description: "Software design around your business.",
     icon: "/images/bespoke-solutions-icon.svg",
-    href: "/under-construction?page=Bespoke+Solutions",
+    href: "/solutions/bespoke-solutions",
   },
 ];
 

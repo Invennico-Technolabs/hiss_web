@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronUp, Mail, MapPin } from "lucide-react";
@@ -9,27 +8,27 @@ const FOOTER_COLUMNS = [
   {
     title: "Company",
     links: [
-      { label: "Who We Are", href: "/under-construction" },
-      { label: "Why HISS", href: "/under-construction" },
-      { label: "New & Resources", href: "/under-construction" },
+      { label: "Who We Are", href: "/about" },
+      { label: "Why HISS", href: "/about#about-overview" },
+      { label: "New & Resources", href: "/case-studies" },
       { label: "Contact Us", href: "/contact-us" },
     ],
   },
   {
     title: "Capabilities",
     links: [
-      { label: "Asset Intelligence", href: "/under-construction" },
-      { label: "Planning & ERP", href: "/under-construction" },
-      { label: "Bespoke Solutions", href: "/under-construction" },
-      { label: "Shift-based Operations", href: "/under-construction" },
+      { label: "Asset Intelligence", href: "/solutions/asset-intelligence" },
+      { label: "Planning & ERP", href: "/solutions/intelligent-planning" },
+      { label: "Bespoke Solutions", href: "/solutions/bespoke-solutions" },
+      { label: "Shift-based Operations", href: "/solutions/intelligent-planning" },
     ],
   },
   {
     title: "Platform",
     links: [
-      { label: "OPAS – Asset Intelligence", href: "/under-construction" },
+      { label: "OPAS – Asset Intelligence", href: "/solutions/asset-intelligence" },
       { label: "Case Studies", href: "/case-studies" },
-      { label: "Request a Walkthrough", href: "/under-construction" },
+      { label: "Request a Walkthrough", href: "/contact-us" },
     ],
   },
 ];
@@ -58,8 +57,6 @@ const SOCIAL_LINKS = [
 ];
 
 export default function Footer() {
-  const [lang, setLang] = useState<"EN" | "AR">("EN");
-
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -158,39 +155,10 @@ export default function Footer() {
               </div>
 
               <div className="flex flex-wrap items-center gap-6">
-                <div
-                  className="flex items-center gap-3 text-[13px]"
-                  aria-label="Language switcher"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setLang("EN")}
-                    className={
-                      lang === "EN"
-                        ? "font-medium text-[#061426]"
-                        : "text-[#656C75] hover:text-[#061426]"
-                    }
-                  >
-                    EN
-                  </button>
-                  <span className="h-3.5 w-px bg-[#CBD5E1]" aria-hidden="true" />
-                  <button
-                    type="button"
-                    onClick={() => setLang("AR")}
-                    className={
-                      lang === "AR"
-                        ? "font-medium text-[#061426]"
-                        : "text-[#656C75] hover:text-[#061426]"
-                    }
-                  >
-                    عربي
-                  </button>
-                </div>
-
                 <button
                   type="button"
                   onClick={scrollToTop}
-                  className="inline-flex items-center gap-2.5 text-[13px] font-normal text-[#656C75] transition-colors hover:text-[#061426]"
+                  className="inline-flex cursor-pointer items-center gap-2.5 text-[13px] font-normal text-[#656C75] transition-colors hover:text-[#061426]"
                 >
                   <span>Back to Top</span>
                   <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#061426] shadow-xs">

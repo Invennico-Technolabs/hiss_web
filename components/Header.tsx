@@ -47,7 +47,6 @@ export default function Header({
   activeItem?: string;
   stickyOnScroll?: boolean;
 }) {
-  const [lang, setLang] = useState<"EN" | "AR">("EN");
   const [productsOpen, setProductsOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
@@ -67,10 +66,6 @@ export default function Header({
 
   const isLight = variant === "light" || scrolled;
   const textBase = isLight ? "text-[#061426]" : "text-white";
-  const textMuted = isLight
-    ? "text-[#656C75] hover:text-[#061426]"
-    : "text-white/60 hover:text-white";
-  const dividerColor = isLight ? "bg-[#CBD5E1]" : "bg-white/40";
 
   return (
     <header
@@ -174,27 +169,6 @@ export default function Header({
             })}
           </nav>
 
-          <div
-            className="flex items-center gap-3.5 text-[16px] font-[550] leading-none tracking-[0.01em]"
-            aria-label="Language switcher"
-          >
-            <button
-              type="button"
-              onClick={() => setLang("EN")}
-              className={`transition-colors ${lang === "EN" ? textBase : textMuted}`}
-            >
-              EN
-            </button>
-            <span className={`h-4 w-px ${dividerColor}`} aria-hidden="true" />
-            <button
-              type="button"
-              onClick={() => setLang("AR")}
-              className={`transition-colors ${lang === "AR" ? textBase : textMuted}`}
-            >
-              عربي
-            </button>
-          </div>
-
           <Link
             href="/under-construction?page=Discuss+a+Project"
             className={`inline-flex h-[46px] min-w-[202px] items-center justify-between gap-3 rounded-full pl-5 pr-[5px] text-[16px] font-[550] leading-none tracking-[0.01em] transition-transform hover:scale-[1.02] ${
@@ -273,25 +247,7 @@ export default function Header({
             )}
           </nav>
 
-          <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-4">
-            <div className="flex items-center gap-3 text-sm">
-              <button
-                type="button"
-                onClick={() => setLang("EN")}
-                className={lang === "EN" ? "font-medium text-white" : "text-white/60"}
-              >
-                EN
-              </button>
-              <span className="h-3.5 w-px bg-white/40" aria-hidden="true" />
-              <button
-                type="button"
-                onClick={() => setLang("AR")}
-                className={lang === "AR" ? "font-medium text-white" : "text-white/60"}
-              >
-                عربي
-              </button>
-            </div>
-
+          <div className="mt-4 flex items-center justify-end border-t border-white/10 pt-4">
             <Link
               href="/under-construction?page=Discuss+a+Project"
               onClick={() => setMobileOpen(false)}

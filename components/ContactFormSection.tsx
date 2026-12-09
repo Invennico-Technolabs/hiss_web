@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { AlertCircle, ArrowUpRight, CheckCircle2, ChevronDown } from "lucide-react";
+import { AlertCircle, CheckCircle2, ChevronDown } from "lucide-react";
+import PillButton from "@/components/PillButton";
 
 const ACHIEVE_ITEMS = [
   "Intelligent Planning, Asset Intelligence or Bespoke Solutions",
@@ -179,16 +180,14 @@ export default function ContactFormSection() {
                   Thank you for reaching out. Our team has received your enquiry
                   and will get back to you shortly.
                 </p>
-                <button
+                <PillButton
                   type="button"
                   onClick={() => setSubmitted(false)}
-                  className="mt-6 inline-flex h-[48px] items-center gap-3 rounded-full bg-[#061426] pl-6 pr-[5px] text-[15px] font-medium text-white transition-transform hover:scale-[1.02]"
-                >
-                  <span>Send Another Enquiry</span>
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#35B9FF] text-[#061426]">
-                    <ArrowUpRight className="h-4 w-4 stroke-[2]" />
-                  </span>
-                </button>
+                  label="Send Another Enquiry"
+                  className="mt-6 h-[48px] gap-3 rounded-full bg-[#061426] pl-6 pr-[5px] text-[15px] font-medium text-white"
+                  circleClassName="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#35B9FF] text-[#061426]"
+                  iconClassName="h-4 w-4 stroke-[2]"
+                />
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="space-y-5">
@@ -225,19 +224,19 @@ export default function ContactFormSection() {
                       <input
                         id="workEmail"
                         type="email"
-                        placeholder="oliviauntitledui.com"
+                        placeholder="Your Email"
                         value={values.workEmail}
                         onChange={(e) =>
                           handleChange("workEmail", e.target.value)
                         }
                         onBlur={handleEmailBlur}
                         className={`${baseInputClass} pr-10 ${
-                          !values.workEmail || errors.workEmail
-                            ? "border-[#FDA29B] text-[#F04438] placeholder:text-[#F04438] focus:border-[#F04438]"
+                          errors.workEmail
+                            ? "border-[#FDA29B] text-[#F04438] focus:border-[#F04438]"
                             : "border-[#E5E7EB] focus:border-[#008FDB]"
                         }`}
                       />
-                      {(!values.workEmail || errors.workEmail) && (
+                      {errors.workEmail && (
                         <AlertCircle
                           className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#F04438]"
                           aria-hidden="true"
@@ -395,15 +394,13 @@ export default function ContactFormSection() {
                 </div>
 
                 <div className="pt-2">
-                  <button
+                  <PillButton
                     type="submit"
-                    className="inline-flex h-[50px] cursor-pointer items-center gap-4 rounded-full bg-[#061426] pl-6 pr-[5px] text-[15px] font-medium text-white transition-transform hover:scale-[1.02]"
-                  >
-                    <span>Send Enquiry</span>
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#35B9FF] text-[#061426]">
-                      <ArrowUpRight className="h-4 w-4 stroke-[2]" />
-                    </span>
-                  </button>
+                    label="Send Enquiry"
+                    className="h-[50px] gap-4 rounded-full bg-[#061426] pl-6 pr-[5px] text-[15px] font-medium text-white"
+                    circleClassName="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#35B9FF] text-[#061426]"
+                    iconClassName="h-4 w-4 stroke-[2]"
+                  />
                 </div>
               </form>
             )}

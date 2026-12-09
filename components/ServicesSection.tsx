@@ -1,8 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
   CheckCircle2,
-  MousePointerClick,
   Network,
   ShieldCheck,
 } from "lucide-react";
@@ -71,7 +71,7 @@ const SERVICE_CARDS = [
     title: "Digital Transformation & Data Strategy",
     description:
       "Helping organisations improve processes, connect information and make better use of technology.",
-    icon: MousePointerClick,
+    imageSrc: "/images/services-icons/digital-transformation.svg",
   },
 ];
 
@@ -122,20 +122,30 @@ export default function ServicesSection() {
                   className="flex min-h-[250px] flex-col justify-between rounded-[20px] bg-[#F5F6F7] p-7 sm:p-8 lg:h-[284px]"
                 >
                   <div>
-                    {CustomIcon ? (
-                      <CustomIcon />
-                    ) : Icon ? (
-                      <Icon className="h-16 w-16 stroke-[1.35] text-[#008FDB]" />
-                    ) : null}
+                      {
+                        card.imageSrc ? (
+                          <Image
+                            src={card.imageSrc}
+                            alt=""
+                            width={64}
+                            height={64}
+                            className="h-16 w-16 object-contain"
+                          />
+                        ) : CustomIcon ? (
+                          <CustomIcon />
+                        ) : Icon ? (
+                          <Icon className="h-16 w-16 stroke-[1.35] text-[#008FDB]" />
+                        ) : null
+                      }
                   </div>
 
                   <div className="mt-6">
-                      <h3 className="text-[22px] font-medium leading-[32px] tracking-[0.01em] text-black sm:text-[24px] sm:leading-[38px]">
-                        {card.title}
-                      </h3>
-                      <p className="mt-2.5 text-[15px] font-normal leading-[24px] tracking-[0.01em] text-[#656C75]">
-                        {card.description}
-                      </p>
+                    <h3 className="text-[22px] font-medium leading-[32px] tracking-[0.01em] text-black sm:text-[24px] sm:leading-[38px]">
+                      {card.title}
+                    </h3>
+                    <p className="mt-2.5 text-[15px] font-normal leading-[24px] tracking-[0.01em] text-[#656C75]">
+                      {card.description}
+                    </p>
                   </div>
                 </article>
               );

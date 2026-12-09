@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import PillButton from "@/components/PillButton";
 
 interface InfoRequestBannerProps {
   eyebrow?: string;
@@ -53,15 +52,13 @@ export default function InfoRequestBanner({
             </h2>
 
             <div className="mt-8">
-              <Link
+              <PillButton
                 href={ctaHref}
-                className="inline-flex h-[52px] w-fit items-center gap-4 rounded-full border border-[#061426]/60 bg-transparent pl-6 pr-[5px] text-[15px] font-medium leading-[24px] tracking-normal text-[#061426] transition-colors hover:border-[#061426] sm:text-[16px]"
-              >
-                <span>{ctaLabel}</span>
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#35B9FF] text-[#061426]">
-                  <ArrowUpRight className="h-4 w-4 stroke-[2]" />
-                </span>
-              </Link>
+                label={ctaLabel}
+                className="h-[52px] w-fit gap-4 rounded-full border border-[#061426]/60 bg-transparent pl-6 pr-[5px] text-[15px] font-medium leading-[24px] tracking-normal text-[#061426] transition-colors hover:border-[#061426] sm:text-[16px]"
+                circleClassName="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#35B9FF] text-[#061426]"
+                iconClassName="h-4 w-4 stroke-[2]"
+              />
             </div>
           </div>
         </div>

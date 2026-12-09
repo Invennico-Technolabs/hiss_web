@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
+import PillButton from "@/components/PillButton";
 
 const NAV_ITEMS = [
   { label: "About", href: "/about" },
@@ -169,17 +170,15 @@ export default function Header({
             })}
           </nav>
 
-          <Link
+          <PillButton
             href="/under-construction?page=Discuss+a+Project"
-            className={`inline-flex h-[46px] min-w-[202px] items-center justify-between gap-3 rounded-full pl-5 pr-[5px] text-[16px] font-[550] leading-none tracking-[0.01em] transition-transform hover:scale-[1.02] ${
+            label="Discuss a project"
+            className={`h-[46px] min-w-[202px] justify-between gap-3 rounded-full pl-5 pr-[5px] text-[16px] font-[550] leading-none tracking-[0.01em] transition-colors ${
               isLight ? "bg-[#061426] text-white" : "bg-white text-[#111827]"
             }`}
-          >
-            <span>Discuss a project</span>
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#29B6F6] text-[#0B1220]">
-              <ArrowUpRight className="h-4 w-4 stroke-[2]" />
-            </span>
-          </Link>
+            circleClassName="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#29B6F6] text-[#0B1220]"
+            iconClassName="h-4 w-4 stroke-[2]"
+          />
         </div>
 
         <button
@@ -248,16 +247,14 @@ export default function Header({
           </nav>
 
           <div className="mt-4 flex items-center justify-end border-t border-white/10 pt-4">
-            <Link
+            <PillButton
               href="/under-construction?page=Discuss+a+Project"
               onClick={() => setMobileOpen(false)}
-              className="inline-flex h-10 items-center gap-2.5 rounded-full bg-white pl-4 pr-1.5 text-sm font-medium text-[#111827]"
-            >
-              <span>Discuss a project</span>
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#22B8EE] text-[#0B1220]">
-                <ArrowUpRight className="h-3.5 w-3.5 stroke-[2]" />
-              </span>
-            </Link>
+              label="Discuss a project"
+              className="h-10 gap-2.5 rounded-full bg-white pl-4 pr-1.5 text-sm font-medium text-[#111827]"
+              circleClassName="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#22B8EE] text-[#0B1220]"
+              iconClassName="h-3.5 w-3.5 stroke-[2]"
+            />
           </div>
         </div>
       )}

@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import Header from "@/components/Header";
+import PillButton from "@/components/PillButton";
 
 interface HeroProps {
   showHeader?: boolean;
@@ -43,15 +44,13 @@ export default function Hero({
 }: HeroProps) {
   const actionsBlock = (
     <div className="mt-7 flex min-h-[56px] w-fit max-w-full flex-wrap items-center gap-6 sm:gap-9">
-      <Link
+      <PillButton
         href={primaryCtaHref}
-        className="inline-flex h-[56px] items-center gap-4 rounded-full border border-white/60 bg-white/5 pl-7 pr-[6px] text-[18px] font-medium leading-[26px] tracking-normal text-white backdrop-blur-sm transition-colors hover:border-white hover:bg-white/10"
-      >
-        <span>{primaryCtaLabel}</span>
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#35B9FF] text-white">
-          <ArrowUpRight className="h-5 w-5 stroke-[1.75]" />
-        </span>
-      </Link>
+        label={primaryCtaLabel}
+        className="h-[56px] gap-4 rounded-full border border-white/60 bg-white/5 pl-7 pr-[6px] text-[18px] font-medium leading-[26px] tracking-normal text-white backdrop-blur-sm transition-colors hover:border-white hover:bg-white/10"
+        circleClassName="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#35B9FF] text-white"
+        iconClassName="h-5 w-5 stroke-[1.75]"
+      />
 
       <Link
         href={secondaryCtaHref}

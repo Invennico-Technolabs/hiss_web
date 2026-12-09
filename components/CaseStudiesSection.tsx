@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import PillButton from "@/components/PillButton";
 
 export interface CaseStudy {
   title: string;
@@ -85,15 +84,13 @@ function CaseStudyRow({ study }: { study: CaseStudy }) {
       </div>
 
       <div className="mt-8">
-        <Link
+        <PillButton
           href="/under-construction"
-          className="inline-flex h-[52px] w-fit items-center gap-4 rounded-full border border-[#061426]/60 bg-transparent pl-6 pr-[5px] text-[16px] font-medium leading-[24px] tracking-normal text-[#061426] transition-colors hover:border-[#061426]"
-        >
-          <span>Request More Information</span>
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#35B9FF] text-[#061426]">
-            <ArrowUpRight className="h-4 w-4 stroke-[2]" />
-          </span>
-        </Link>
+          label="Request More Information"
+          className="h-[52px] w-fit gap-4 rounded-full border border-[#061426]/60 bg-transparent pl-6 pr-[5px] text-[16px] font-medium leading-[24px] tracking-normal text-[#061426] transition-colors hover:border-[#061426]"
+          circleClassName="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#35B9FF] text-[#061426]"
+          iconClassName="h-4 w-4 stroke-[2]"
+        />
       </div>
     </article>
   );

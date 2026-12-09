@@ -18,7 +18,7 @@ const CASE_STUDY_EXAMPLES: CaseStudy[] = [
   },
   {
     title: "Smart Mapping & Operational Visibility",
-    image: "/images/case-studies-hero/img-3.png",
+    image: "/images/case-studies-hero/img-3-clean.png",
     alt: "Smart Mapping & Operational Visibility case study",
     cardBg: "bg-[#F7ECF2]",
     imageFirst: false,
@@ -95,7 +95,7 @@ export default function CaseStudiesPage() {
 
               <div className="relative h-[260px] w-full overflow-hidden rounded-[20px] sm:h-[290px] lg:h-[383px]">
                 <Image
-                  src="/images/case-studies-hero/img-3.png"
+                  src="/images/case-studies-hero/img-3-clean.png"
                   alt="Smart mapping network visualization"
                   fill
                   priority

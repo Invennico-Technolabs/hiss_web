@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import {
   Activity,
   Brain,
@@ -26,6 +27,7 @@ interface PlatformModule {
   icon: LucideIcon;
   summary: string;
   col: number;
+  href?: string;
 }
 
 const PLATFORM_MODULES: PlatformModule[] = [
@@ -84,6 +86,7 @@ const PLATFORM_MODULES: PlatformModule[] = [
     summary:
       "Embed fatigue risk scoring, rest rules, and shift-pattern limits directly into rostering decisions.",
     col: 3,
+    href: "/fatigue-page",
   },
   {
     id: "intelligent-planning",
@@ -251,11 +254,21 @@ function ModuleHexagon({
         >
           {mod.title}
         </span>
-        <span
-          className={`mt-4 inline-flex h-[36px] min-w-[124px] items-center justify-center gap-[10px] rounded-[8px] px-4 py-2 text-center text-[14px] font-medium leading-none tracking-[0.03em] ${mod.badgeClass}`}
-        >
-          {mod.badge}
-        </span>
+        {mod.href ? (
+          <Link
+            href={mod.href}
+            onClick={(e) => e.stopPropagation()}
+            className={`mt-4 inline-flex h-[36px] min-w-[124px] items-center justify-center gap-[10px] rounded-[8px] px-4 py-2 text-center text-[14px] font-medium leading-none tracking-[0.03em] transition-opacity hover:opacity-90 ${mod.badgeClass}`}
+          >
+            {mod.badge}
+          </Link>
+        ) : (
+          <span
+            className={`mt-4 inline-flex h-[36px] min-w-[124px] items-center justify-center gap-[10px] rounded-[8px] px-4 py-2 text-center text-[14px] font-medium leading-none tracking-[0.03em] ${mod.badgeClass}`}
+          >
+            {mod.badge}
+          </span>
+        )}
       </span>
     </button>
   );

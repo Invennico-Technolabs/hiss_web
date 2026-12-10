@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Activity,
   Brain,
@@ -115,6 +115,7 @@ const PLATFORM_MODULES: PlatformModule[] = [
     summary:
       "Capture real-time shift handovers, exceptions, and operational logs to close the loop with planning.",
     col: 3,
+    href: "/solutions/intelligent-planning/shift-reporting",
   },
   {
     id: "competency-management",
@@ -129,6 +130,7 @@ const PLATFORM_MODULES: PlatformModule[] = [
     summary:
       "Track certifications, licences, and role-specific competencies to ensure only qualified people are assigned.",
     col: 4,
+    href: "/solutions/intelligent-planning/competency-management",
   },
   {
     id: "performance",
@@ -143,6 +145,7 @@ const PLATFORM_MODULES: PlatformModule[] = [
     summary:
       "Monitor plan adherence, utilisation, and operational KPIs across teams, shifts, and worksites.",
     col: 4,
+    href: "/solutions/intelligent-planning/performance",
   },
   {
     id: "worksite-planning",
@@ -230,11 +233,12 @@ function ModuleHexagon({
   onSelect: (id: string) => void;
 }) {
   const Icon = mod.icon;
+  const router = useRouter();
 
   return (
     <button
       type="button"
-      onClick={() => onSelect(mod.id)}
+      onClick={() => (mod.href ? router.push(mod.href) : onSelect(mod.id))}
       className={`group relative flex h-[286.87px] w-[309.73px] shrink-0 flex-col items-center justify-center px-8 text-center transition-all duration-200 hover:-translate-y-1 hover:drop-shadow-[0_22px_38px_rgba(6,20,38,0.18)] focus:outline-none ${
         isSelected
           ? "scale-[1.03] drop-shadow-[0_22px_38px_rgba(6,20,38,0.18)]"
@@ -254,21 +258,11 @@ function ModuleHexagon({
         >
           {mod.title}
         </span>
-        {mod.href ? (
-          <Link
-            href={mod.href}
-            onClick={(e) => e.stopPropagation()}
-            className={`mt-4 inline-flex h-[36px] min-w-[124px] items-center justify-center gap-[10px] rounded-[8px] px-4 py-2 text-center text-[14px] font-medium leading-none tracking-[0.03em] transition-opacity hover:opacity-90 ${mod.badgeClass}`}
-          >
-            {mod.badge}
-          </Link>
-        ) : (
-          <span
-            className={`mt-4 inline-flex h-[36px] min-w-[124px] items-center justify-center gap-[10px] rounded-[8px] px-4 py-2 text-center text-[14px] font-medium leading-none tracking-[0.03em] ${mod.badgeClass}`}
-          >
-            {mod.badge}
-          </span>
-        )}
+        <span
+          className={`mt-4 inline-flex h-[36px] min-w-[124px] items-center justify-center gap-[10px] rounded-[8px] px-4 py-2 text-center text-[14px] font-medium leading-none tracking-[0.03em] transition-opacity ${mod.href ? "group-hover:opacity-90" : ""} ${mod.badgeClass}`}
+        >
+          {mod.badge}
+        </span>
       </span>
     </button>
   );

@@ -60,16 +60,18 @@ export default function CtaSection({
             )}
           </h2>
 
-          <div className="mt-4 max-w-[680px] text-[16px] font-normal leading-[28px] tracking-[0.01em] text-white/90">
-            {body ?? (
-              <p>
-                Have an operational challenge, a software requirement or an idea
-                worth exploring?
-                <br />
-                We&apos;d like to understand it.
-              </p>
-            )}
-          </div>
+          {body !== null && (
+            <div className="mt-4 max-w-[680px] text-[16px] font-normal leading-[28px] tracking-[0.01em] text-white/90">
+              {body ?? (
+                <p>
+                  Have an operational challenge, a software requirement or an idea
+                  worth exploring?
+                  <br />
+                  We&apos;d like to understand it.
+                </p>
+              )}
+            </div>
+          )}
 
           <div className="mt-8 flex flex-wrap items-center gap-6 sm:gap-8">
             <PillButton

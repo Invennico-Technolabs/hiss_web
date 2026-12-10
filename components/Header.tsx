@@ -10,7 +10,7 @@ const NAV_ITEMS = [
   { label: "About", href: "/about" },
   {
     label: "Products",
-    href: "/under-construction?page=Products",
+    href: "/#products",
     hasDropdown: true,
   },
   { label: "Services", href: "/services" },
@@ -171,7 +171,7 @@ export default function Header({
           </nav>
 
           <PillButton
-            href="/under-construction?page=Discuss+a+Project"
+            href="/contact-us"
             label="Discuss a project"
             className={`h-[46px] min-w-[202px] justify-between gap-3 rounded-full pl-5 pr-[5px] text-[16px] font-[550] leading-none tracking-[0.01em] transition-colors ${
               isLight ? "bg-[#061426] text-white" : "bg-white text-[#111827]"
@@ -248,7 +248,7 @@ export default function Header({
 
           <div className="mt-4 flex items-center justify-end border-t border-white/10 pt-4">
             <PillButton
-              href="/under-construction?page=Discuss+a+Project"
+              href="/contact-us"
               onClick={() => setMobileOpen(false)}
               label="Discuss a project"
               className="h-10 gap-2.5 rounded-full bg-white pl-4 pr-1.5 text-sm font-medium text-[#111827]"

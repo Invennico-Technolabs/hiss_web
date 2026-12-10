@@ -30,7 +30,7 @@ export default function ApproachSection({
   body,
   highlight = "We believe software should adapt to you.",
   ctaLabel = "Discover Our Approach",
-  ctaHref = "/under-construction",
+  ctaHref = "/about",
   secondaryCtaLabel,
   secondaryCtaHref = "/under-construction",
   image = "/images/approach-building.png",

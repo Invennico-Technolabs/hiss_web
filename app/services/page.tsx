@@ -100,9 +100,9 @@ export default function ServicesPage() {
         }
         highlight="We Don't Just Recommend Change. We Help Make It Work."
         ctaLabel="Explore Our Services"
-        ctaHref="#services"
+        ctaHref="/services"
         secondaryCtaLabel="Talk to HISS"
-        secondaryCtaHref="/under-construction?page=Contact"
+        secondaryCtaHref="/contact-us"
         image="/images/services-overview.jpg"
         imageAlt="HISS consultancy team reviewing operational plans"
         imageWidthClass="lg:w-[660px]"
@@ -139,7 +139,7 @@ export default function ServicesPage() {
           </p>
         }
         primaryCtaLabel="Discuss Your Requirements"
-        primaryCtaHref="/under-construction?page=Contact"
+        primaryCtaHref="/contact-us"
       />
       <Footer />
     </div>

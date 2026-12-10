@@ -111,7 +111,7 @@ export default function IntelligentPlanningPage() {
         }
         highlight={null}
         ctaLabel="Discover Our Approach"
-        ctaHref="/under-construction?page=Our+Approach"
+        ctaHref="/about"
         image="/images/built-around-operation.png"
         imageAlt="Team collaborating on operational planning"
         imageWidthClass="lg:w-[680px]"

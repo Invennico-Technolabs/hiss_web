@@ -19,7 +19,7 @@ export default function CtaSection({
   heading,
   body,
   primaryCtaLabel = "Get in Touch",
-  primaryCtaHref = "/under-construction",
+  primaryCtaHref = "/contact-us",
   secondaryCtaLabel,
   secondaryCtaHref = "/under-construction",
 }: CtaSectionProps) {

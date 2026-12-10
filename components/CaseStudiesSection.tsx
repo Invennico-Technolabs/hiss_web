@@ -85,7 +85,7 @@ function CaseStudyRow({ study }: { study: CaseStudy }) {
 
       <div className="mt-8">
         <PillButton
-          href="/under-construction"
+          href="/contact-us"
           label="Request More Information"
           className="h-[52px] w-fit gap-4 rounded-full border border-[#061426]/60 bg-transparent pl-6 pr-[5px] text-[16px] font-medium leading-[24px] tracking-normal text-[#061426] transition-colors hover:border-[#061426]"
           circleClassName="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#35B9FF] text-[#061426]"

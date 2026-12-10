@@ -9,7 +9,7 @@ interface InfoRequestBannerProps {
 export default function InfoRequestBanner({
   eyebrow = "Engineering Evidence",
   ctaLabel = "Request More Information",
-  ctaHref = "/under-construction?page=Contact",
+  ctaHref = "/contact-us",
 }: InfoRequestBannerProps) {
   return (
     <section className="w-full bg-white py-10 sm:py-14 lg:py-16">

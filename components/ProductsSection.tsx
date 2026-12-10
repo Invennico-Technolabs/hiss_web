@@ -691,7 +691,7 @@ export default function ProductsSection() {
               </div>
 
               <Link
-                href="/under-construction"
+                href="/solutions/bespoke-solutions"
                 className="mt-8 inline-flex w-fit items-center gap-2.5 text-[16px] font-medium leading-[24px] tracking-[0.01em] text-[#008FDB] transition-opacity hover:opacity-80"
               >
                 <span>Explore Bespoke Solutions</span>
@@ -732,7 +732,7 @@ export default function ProductsSection() {
               </div>
 
               <Link
-                href="/under-construction"
+                href="/solutions/asset-intelligence"
                 className="mt-8 inline-flex w-fit items-center gap-2.5 text-[16px] font-medium leading-[24px] tracking-[0.01em] text-[#008FDB] transition-opacity hover:opacity-80"
               >
                 <span>Explore Asset Intelligence</span>

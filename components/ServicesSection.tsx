@@ -165,7 +165,7 @@ export default function ServicesSection() {
             </div>
 
             <Link
-              href="/under-construction"
+              href="/services"
               className="mt-10 inline-flex w-fit items-center gap-2.5 text-[16px] font-medium leading-[24px] tracking-[0.01em] text-[#008FDB] transition-opacity hover:opacity-80"
             >
               <span>Explore Our Services</span>

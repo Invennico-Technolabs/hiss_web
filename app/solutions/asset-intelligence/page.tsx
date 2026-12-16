@@ -1,4 +1,4 @@
-import { Gauge, Users, UsersRound } from "lucide-react";
+import { Gauge } from "lucide-react";
 import Hero from "@/components/Hero";
 import IntelligentPlanningOverview from "@/components/IntelligentPlanningOverview";
 import AssetIntelligenceCycleSection from "@/components/AssetIntelligenceCycleSection";
@@ -43,8 +43,8 @@ const PERFORMANCE_LEVEL_CARDS: DifferentiatorCard[] = [
   {
     eyebrow: "Individual & Team Performance",
     title: "Better Information at the Point of Decision.",
-    bg: "bg-[#FCF8EB]",
-    iconNode: <Users className="h-11 w-11 stroke-[1.5] text-[#008FDB]" />,
+    bg: "bg-[#F7F7F8]",
+    icon: "/images/user1.svg",
     bullets: [
       "Understand equipment and operational performance.",
       "Identify potential issues and improvement opportunities.",
@@ -55,8 +55,8 @@ const PERFORMANCE_LEVEL_CARDS: DifferentiatorCard[] = [
   {
     eyebrow: "Organisational Performance",
     title: "A More Complete Understanding of Your Assets.",
-    bg: "bg-[#EEF9EE]",
-    iconNode: <UsersRound className="h-11 w-11 stroke-[1.5] text-[#008FDB]" />,
+    bg: "bg-[#F7F7F8]",
+    icon: "/images/user2.svg",
     bullets: [
       "Identify recurring performance trends.",
       "Understand maintenance effectiveness.",
@@ -72,7 +72,7 @@ export default function AssetIntelligencePage() {
       <Hero
         activeHeaderItem="Products"
         layout="stacked"
-        backgroundImage="/images/intelligent-planning-hero.png"
+        backgroundImage="/images/asset-intelligence.webp"
         eyebrow="ASSET INTELLIGENCE"
         title={
           <>
@@ -137,6 +137,8 @@ export default function AssetIntelligencePage() {
           </p>
         }
         cards={PERFORMANCE_LEVEL_CARDS}
+        disableAccordion={true}
+        sideBySideCards={true}
       />
       <ApproachSection
         sectionId="built-around-assets"
@@ -152,26 +154,12 @@ export default function AssetIntelligencePage() {
           </>
         }
         body={
-          <div className="space-y-4 text-[16px] font-normal leading-[26px] tracking-[0.01em] text-[#656C75]">
-            <p>
-              Every organisation manages different assets, information sources
-              and maintenance challenges. HISS works with clients to understand
-              their assets, operating requirements and available data.
-            </p>
-            <p>
-              Rather than forcing every organisation into the same reporting
-              structure, we develop adaptable solutions that reflect the
-              decisions customers need to make. From machine performance
-              analysis to asset condition and maintenance intelligence, our
-              approach focuses on turning relevant information into useful
-              outcomes.
-            </p>
-          </div>
+          "Every organisation manages different assets, information sources and maintenance challenges. HISS works with clients to understand their assets, operating requirements and available data. Rather than forcing every organisation into the same reporting structure, we develop adaptable solutions that reflect the decisions customers need to make. From machine performance analysis to asset condition and maintenance intelligence, our approach focuses on turning relevant information into useful outcomes."
         }
         highlight={null}
         ctaLabel="Discover Our Approach"
         ctaHref="/about"
-        image="/images/built-around-operation.png"
+        image="/images/built-around-your.png"
         imageAlt="Team collaborating on asset intelligence"
         imageWidthClass="lg:w-[680px]"
       />

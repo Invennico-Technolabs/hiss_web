@@ -199,14 +199,17 @@ export default function Header({
       {mobileOpen && (
         <div className="border-t border-white/10 bg-[#0b1320]/95 px-6 py-5 backdrop-blur-md lg:hidden">
           <nav className="flex flex-col gap-3" aria-label="Mobile navigation">
-            {NAV_ITEMS.map((item) =>
-              item.hasDropdown ? (
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeItem === item.label;
+              const activeColor = isActive ? "text-[#008FDB]" : "text-white/90 hover:text-white";
+              
+              return item.hasDropdown ? (
                 <div key={item.label} className="flex flex-col gap-2">
                   <button
                     type="button"
                     onClick={() => setMobileProductsOpen((prev) => !prev)}
                     aria-expanded={mobileProductsOpen}
-                    className="flex items-center justify-between py-1.5 text-left text-sm text-white/90 hover:text-white"
+                    className={`flex items-center justify-between py-1.5 text-left text-sm ${activeColor}`}
                   >
                     <span>{item.label}</span>
                     <ChevronDown
@@ -217,19 +220,24 @@ export default function Header({
                   </button>
                   {mobileProductsOpen && (
                     <div className="flex flex-col gap-2 pl-3">
-                      {PRODUCT_ITEMS.map((sub) => (
-                        <Link
-                          key={sub.label}
-                          href={sub.href}
-                          onClick={() => {
-                            setMobileProductsOpen(false);
-                            setMobileOpen(false);
-                          }}
-                          className="py-1 text-xs font-medium tracking-wide text-white/80 hover:text-white"
-                        >
-                          {sub.label}
-                        </Link>
-                      ))}
+                      {PRODUCT_ITEMS.map((sub) => {
+                        const isSubActive = activeItem === sub.label;
+                        const subActiveColor = isSubActive ? "text-[#008FDB]" : "text-white/80 hover:text-white";
+                        
+                        return (
+                          <Link
+                            key={sub.label}
+                            href={sub.href}
+                            onClick={() => {
+                              setMobileProductsOpen(false);
+                              setMobileOpen(false);
+                            }}
+                            className={`py-1 text-xs font-medium tracking-wide ${subActiveColor}`}
+                          >
+                            {sub.label}
+                          </Link>
+                        );
+                      })}
                     </div>
                   )}
                 </div>
@@ -238,12 +246,12 @@ export default function Header({
                   key={item.label}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-between py-1.5 text-sm text-white/90 hover:text-white"
+                  className={`flex items-center justify-between py-1.5 text-sm ${activeColor}`}
                 >
                   <span>{item.label}</span>
                 </Link>
-              )
-            )}
+              );
+            })}
           </nav>
 
           <div className="mt-4 flex items-center justify-end border-t border-white/10 pt-4">

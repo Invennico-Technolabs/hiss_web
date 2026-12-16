@@ -1,13 +1,8 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import Header from "@/components/Header";
 import PillButton from "@/components/PillButton";
 import CtaSection from "@/components/CtaSection";
 import Footer from "@/components/Footer";
-import FatigueCapabilitiesSection from "@/components/FatigueCapabilitiesSection";
-import FatiguePlanningSection from "@/components/FatiguePlanningSection";
-import FatigueDecisionSupportSection from "@/components/FatigueDecisionSupportSection";
 import FatiguePlanningModulesSection from "@/components/FatiguePlanningModulesSection";
 
 export default function FatiguePage() {
@@ -31,27 +26,24 @@ export default function FatiguePage() {
               </h1>
 
               <p className="mt-4 max-w-[560px] text-[15px] font-normal leading-[24px] tracking-[0.01em] text-[#656C75] sm:text-[16px]">
-                Task-based fatigue intelligence that considers working patterns,
-                assumed rest and the demands of individual operational
-                activities.
+                Fatigue risk in safety-critical operations involves more than the
+                number of hours someone has worked. Working patterns, timing,
+                assumed rest and the demands of different activities all contribute
+                to understanding fatigue-related risk. HISS combines
+                biomathematical fatigue modelling principles with task-based
+                assessments to introduce a more contextual approach to fatigue
+                intelligence. Our Fatigue Impact Index is designed to bring task
+                demand into the resource planning process.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-6 sm:gap-8">
                 <PillButton
-                  href="/solutions/intelligent-planning"
-                  label="Explore the Platform"
+                  href="/contact-us"
+                  label="Discuss Fatigue Management"
                   className="h-[52px] gap-4 rounded-full border border-[#061426]/60 bg-white pl-6 pr-[5px] text-[16px] font-medium leading-[24px] tracking-normal text-[#061426] transition-colors hover:border-[#061426]"
                   circleClassName="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#35B9FF] text-[#061426]"
                   iconClassName="h-4 w-4 stroke-[2]"
                 />
-
-                <Link
-                  href="/contact-us"
-                  className="inline-flex items-center gap-2.5 text-[16px] font-medium leading-[24px] tracking-normal text-[#061426] transition-colors hover:text-[#008FDB]"
-                >
-                  <span>Request a Demo</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
               </div>
             </div>
 
@@ -71,29 +63,35 @@ export default function FatiguePage() {
 
       <section className="w-full bg-white px-6 py-10 sm:px-10 lg:px-12 lg:py-14">
         <div className="mx-auto w-full max-w-[1440px]">
-          <div className="border-b border-[#E9EBEF] pb-8 sm:pb-10">
-            <p className="flex items-center gap-2 text-[16px] font-[450] uppercase leading-[26px] tracking-[0.15em] text-[#061426]">
-              <span className="relative mr-1 h-[10px] w-[34px] shrink-0" aria-hidden="true">
-                <span className="absolute left-0 top-1/2 h-[9px] w-[9px] -translate-y-1/2 rotate-45 bg-[#008FDB]" />
-                <span className="absolute left-[9px] top-1/2 h-px w-[25px] -translate-y-1/2 bg-[#008FDB]" />
-              </span>
-              The Challenge
-            </p>
-            <h2 className="mt-5 text-[32px] font-[450] leading-[1.35] tracking-[0.01em] text-[#061426] sm:text-[40px] sm:leading-[64px]">
-              Fatigue Risk Is More Than the <span className="text-[#008FDB]">Hours Worked.</span>
-            </h2>
-            <p className="mt-4 max-w-[1380px] text-[15px] font-normal leading-[26px] tracking-[0.01em] text-[#656C75] sm:text-[16px]">
-              Fatigue risk in safety-critical operations involves more than the number of hours someone has worked. Working patterns, timing, assumed rest and the demands of different activities all contribute to understanding fatigue-related risk. HISS combines biomathematical fatigue modelling principles with task-based assessments to introduce a more contextual approach to fatigue intelligence.
-              Our Fatigue Impact Index is designed to bring task demand into the resource planning process.
-            </p>
+          <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between pb-8 sm:pb-10">
+            <div className="flex-1">
+              <p className="flex items-center gap-2 text-[16px] font-[450] uppercase leading-[26px] tracking-[0.15em] text-[#061426]">
+                <span className="relative mr-1 h-[10px] w-[34px] shrink-0" aria-hidden="true">
+                  <span className="absolute left-0 top-1/2 h-[9px] w-[9px] -translate-y-1/2 rotate-45 bg-[#008FDB]" />
+                  <span className="absolute left-[9px] top-1/2 h-px w-[25px] -translate-y-1/2 bg-[#008FDB]" />
+                </span>
+                Key Capabilities
+              </p>
+              <h2 className="mt-5 text-[32px] font-[450] leading-[1.35] tracking-[0.01em] text-[#061426] sm:text-[40px] sm:leading-[64px]">
+                Four Capabilities. <span className="text-[#008FDB]">One Planning View.</span>
+              </h2>
+            </div>
+
+            <PillButton
+              href="/contact-us"
+              label="Discuss Fatigue Management"
+              className="mt-6 w-fit h-[44px] gap-2 rounded-full border border-[#061426]/60 bg-white pl-3 pr-[6px] text-[16px] font-medium leading-[26px] tracking-normal text-[#061426] transition-colors hover:border-[#061426] lg:mt-0 lg:h-[52px] lg:gap-4 lg:pl-6 lg:text-[16px]"
+              circleClassName="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#35B9FF] text-[#061426] lg:h-10 lg:w-10"
+              iconClassName="h-3.5 w-3.5 stroke-[2] lg:h-4 lg:w-4"
+            />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { number: "01", title: "Working Patterns.", description: "How shifts are sequenced across a roster — consecutive nights, quick returns and rotations — shapes fatigue exposure over time." },
-              { number: "02", title: "Timing Matters.", description: "When work takes place across the day and night is part of the picture — the same activity at 03:00 is not the same as at 15:00." },
-              { number: "03", title: "Assumed Rest.", description: "Rest opportunity is considered from the schedule. HISS uses assumed rest — it does not monitor actual sleep." },
-              { number: "04", title: "Task Demands.", description: "Two people may work identical hours while undertaking activities with very different physical, cognitive and safety-critical demands." },
+              { number: "01", title: "Biomathematical Modelling", description: "Consider working patterns and assumed rest using science-informed fatigue modelling principles." },
+              { number: "02", title: "Task-Based Fatigue Assessment", description: "Evaluate the varying demands of operational activities through structured task assessments." },
+              { number: "03", title: "Fatigue Impact Index", description: "Introduce task-specific fatigue impact considerations into resource planning." },
+              { number: "04", title: "Planning Risk Visibility", description: "Help planners identify potentially demanding activities and schedules that may require additional fatigue risk controls." },
             ].map((item) => (
               <article key={item.number} className="border-b border-[#E9EBEF] px-6 py-7 first:pl-0 sm:border-r sm:px-7 lg:border-b-0 lg:py-8 lg:last:border-r-0">
                 <p className="text-[26px] font-semibold leading-8 text-[#D3D6DA]">{item.number}</p>
@@ -105,13 +103,7 @@ export default function FatiguePage() {
         </div>
       </section>
 
-      <FatigueCapabilitiesSection />
-
-      <FatiguePlanningSection />
-
-      <FatigueDecisionSupportSection />
-
-      <FatiguePlanningModulesSection />
+      <FatiguePlanningModulesSection currentModule="Fatigue Management" />
 
       <CtaSection />
       <Footer />

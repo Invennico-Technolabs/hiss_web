@@ -106,11 +106,10 @@ export default function ConsultancyServicesGrid() {
     <section id="services" className="w-full bg-white py-16 sm:py-20 lg:py-24">
       <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:min-h-[1864px] lg:px-12">
         <div className="flex items-center gap-2.5">
-          <span
-            className="inline-block h-2 w-2 rotate-45 bg-[#008FDB]"
-            aria-hidden="true"
-          />
-          <span className="h-px w-8 bg-[#008FDB]" aria-hidden="true" />
+          <span className="relative mr-1 h-[10px] w-[34px] shrink-0" aria-hidden="true">
+            <span className="absolute left-0 top-1/2 h-[9px] w-[9px] -translate-y-1/2 rotate-45 bg-[#008FDB]" />
+            <span className="absolute left-[9px] top-1/2 h-px w-[25px] -translate-y-1/2 bg-[#008FDB]" />
+          </span>
           <span className="text-[16px] font-[450] uppercase leading-[26px] tracking-[0.15em] text-[#061426]">
             Consultancy Services
           </span>

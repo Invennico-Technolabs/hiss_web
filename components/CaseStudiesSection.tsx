@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import PillButton from "@/components/PillButton";
 
 export interface CaseStudy {
@@ -46,7 +48,7 @@ const CASE_STUDIES: CaseStudy[] = [
 
 function CaseStudyRow({ study }: { study: CaseStudy }) {
   const imageCard = (
-    <div className="relative min-h-[340px] w-full overflow-hidden rounded-[20px] bg-[#0F2035] sm:min-h-[440px] lg:h-[600px] lg:w-[840px] lg:shrink-0">
+    <div className="relative h-[240px] w-full overflow-hidden rounded-[20px] bg-[#0F2035] sm:h-[300px] lg:h-[600px] lg:w-[840px] lg:shrink-0">
       <Image
         src={study.image}
         alt={study.alt}
@@ -56,14 +58,14 @@ function CaseStudyRow({ study }: { study: CaseStudy }) {
       />
       {study.tags && study.tags.length > 0 && (
         <div
-          className={`absolute bottom-5 z-10 flex flex-wrap gap-2 ${
-            study.imageFirst ? "left-5" : "right-5 justify-end"
+          className={`absolute bottom-4 z-10 flex flex-wrap gap-2 ${
+            study.imageFirst ? "left-4" : "right-4 justify-end"
           }`}
         >
           {study.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-md bg-white px-3 py-1.5 text-[11px] font-medium uppercase leading-none tracking-[0.06em] text-[#061426] shadow-xs"
+              className="rounded-md bg-white px-2 py-1 text-[10px] font-medium uppercase leading-none tracking-[0.06em] text-[#061426] shadow-xs sm:px-3 sm:py-1.5 sm:text-[11px]"
             >
               {tag}
             </span>
@@ -75,21 +77,21 @@ function CaseStudyRow({ study }: { study: CaseStudy }) {
 
   const infoCard = (
     <article
-      className={`flex min-h-[300px] w-full flex-1 flex-col justify-between rounded-[20px] p-7 sm:p-9 lg:h-[600px] ${study.cardBg}`}
+      className={`flex min-h-[200px] w-full flex-1 flex-col justify-between rounded-[20px] p-5 sm:min-h-[280px] sm:p-7 lg:h-[600px] lg:p-9 ${study.cardBg}`}
     >
       <div>
-        <h3 className="text-[22px] font-medium leading-[32px] tracking-[0.01em] text-[#061426] sm:text-[24px] sm:leading-[38px]">
+        <h3 className="text-[18px] font-medium leading-[26px] tracking-[0.01em] text-[#061426] sm:text-[22px] sm:leading-[32px] lg:text-[24px] lg:leading-[38px]">
           {study.title}
         </h3>
       </div>
 
-      <div className="mt-8">
+      <div className="mt-4 sm:mt-8">
         <PillButton
           href="/contact-us"
           label="Request More Information"
-          className="h-[52px] w-fit gap-4 rounded-full border border-[#061426]/60 bg-transparent pl-6 pr-[5px] text-[16px] font-medium leading-[24px] tracking-normal text-[#061426] transition-colors hover:border-[#061426]"
-          circleClassName="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#35B9FF] text-[#061426]"
-          iconClassName="h-4 w-4 stroke-[2]"
+          className="h-[44px] w-fit gap-3 rounded-full border border-[#061426]/60 bg-transparent pl-5 pr-[4px] text-[14px] font-medium leading-[20px] tracking-normal text-[#061426] transition-colors hover:border-[#061426] sm:h-[52px] sm:gap-4 sm:pl-6 sm:pr-[5px] sm:text-[16px] sm:leading-[24px]"
+          circleClassName="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#35B9FF] text-[#061426] sm:h-10 sm:w-10"
+          iconClassName="h-3 w-3 stroke-[2] sm:h-4 sm:w-4"
         />
       </div>
     </article>
@@ -97,7 +99,7 @@ function CaseStudyRow({ study }: { study: CaseStudy }) {
 
   return (
     <div
-      className={`flex flex-col gap-4 lg:items-stretch ${study.imageFirst ? "lg:flex-row" : "lg:flex-row-reverse"
+      className={`flex flex-col gap-3 sm:gap-4 lg:items-stretch ${study.imageFirst ? "lg:flex-row" : "lg:flex-row-reverse"
         }`}
     >
       {imageCard}
@@ -134,11 +136,10 @@ export default function CaseStudiesSection({
     >
       <div className={`mx-auto w-full ${maxWidthClass}`}>
         <div className="flex items-center gap-2.5">
-          <span
-            className="inline-block h-2 w-2 rotate-45 bg-[#008FDB]"
-            aria-hidden="true"
-          />
-          <span className="h-px w-8 bg-[#008FDB]" aria-hidden="true" />
+          <span className="relative mr-1 h-[10px] w-[34px] shrink-0" aria-hidden="true">
+            <span className="absolute left-0 top-1/2 h-[9px] w-[9px] -translate-y-1/2 rotate-45 bg-[#008FDB]" />
+            <span className="absolute left-[9px] top-1/2 h-px w-[25px] -translate-y-1/2 bg-[#008FDB]" />
+          </span>
           <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#111827]">
             {eyebrow}
           </span>
@@ -163,6 +164,16 @@ export default function CaseStudiesSection({
           {studies.map((study) => (
             <CaseStudyRow key={study.title} study={study} />
           ))}
+        </div>
+
+        <div className="mt-10 flex justify-end">
+          <Link
+            href="/case-studies"
+            className="group flex items-center gap-1 text-[18px] font-medium leading-[24px] tracking-normal text-[#0FACFF]"
+          >
+            View All Case Studies
+            <ArrowRight className="h-6 w-6 transition-transform group-hover:translate-x-1" />
+          </Link>
         </div>
       </div>
     </section>

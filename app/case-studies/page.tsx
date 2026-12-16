@@ -4,7 +4,6 @@ import CaseStudiesSection, {
   type CaseStudy,
 } from "@/components/CaseStudiesSection";
 import InfoRequestBanner from "@/components/InfoRequestBanner";
-import CtaSection from "@/components/CtaSection";
 import Footer from "@/components/Footer";
 
 const CASE_STUDY_EXAMPLES: CaseStudy[] = [
@@ -126,7 +125,6 @@ export default function CaseStudiesPage() {
 
       <InfoRequestBanner />
 
-      <CtaSection />
       <Footer />
     </div>
   );

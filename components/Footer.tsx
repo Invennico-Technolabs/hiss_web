@@ -145,11 +145,11 @@ export default function Footer() {
               </div>
 
               <div className="flex items-center gap-4 text-[13px] text-[#656C75]">
-                <Link href="/under-construction" className="hover:text-[#061426]">
+                <Link href="/privacy-policy" className="hover:text-[#061426]">
                   Privacy Policy
                 </Link>
                 <span className="h-3.5 w-px bg-[#CBD5E1]" aria-hidden="true" />
-                <Link href="/under-construction" className="hover:text-[#061426]">
+                <Link href="/terms-and-conditions" className="hover:text-[#061426]">
                   Terms &amp; Conditions
                 </Link>
               </div>

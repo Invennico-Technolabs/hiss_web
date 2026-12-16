@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Brain, ChevronRight, Truck } from "lucide-react";
+import { ChevronRight } from "lucide-react";
+import Image from "next/image";
 
 export interface ProcessStep {
   title: string;
   description: string;
-  icon: ReactNode;
+  icon?: ReactNode;
+  iconSrc?: string;
 }
 
 interface ProcessSectionProps {
@@ -14,48 +16,6 @@ interface ProcessSectionProps {
   heading?: ReactNode;
   maxWidthClass?: string;
   steps?: ProcessStep[];
-}
-
-function AnalyzeBarsIcon() {
-  return (
-    <svg
-      width="32"
-      height="32"
-      viewBox="0 0 32 32"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className="h-8 w-8 text-[#008FDB]"
-      aria-hidden="true"
-    >
-      <rect
-        x="4"
-        y="17"
-        width="5"
-        height="10"
-        rx="2"
-        stroke="currentColor"
-        strokeWidth="1.6"
-      />
-      <rect
-        x="13.5"
-        y="11"
-        width="5"
-        height="16"
-        rx="2"
-        stroke="currentColor"
-        strokeWidth="1.6"
-      />
-      <rect
-        x="23"
-        y="5"
-        width="5"
-        height="22"
-        rx="2"
-        stroke="currentColor"
-        strokeWidth="1.6"
-      />
-    </svg>
-  );
 }
 
 function StepConnector({ straight }: { straight: boolean }) {
@@ -93,19 +53,19 @@ const DEFAULT_STEPS: ProcessStep[] = [
     title: "Understand",
     description:
       "We start by understanding your business, operational challenges, assets and the people behind your processes.",
-    icon: <Brain className="h-8 w-8 stroke-[1.6] text-[#008FDB]" />,
+    iconSrc: "/images/understand.svg",
   },
   {
     title: "Analyze",
     description:
       "We connect relevant data, processes and systems to uncover meaningful insights and opportunities for improvement.",
-    icon: <AnalyzeBarsIcon />,
+    iconSrc: "/images/analyze.svg",
   },
   {
     title: "Deliver",
     description:
       "We turn understanding and analysis into practical technology solutions that support clearer decisions and better operations.",
-    icon: <Truck className="h-8 w-8 stroke-[1.6] text-[#008FDB]" />,
+    iconSrc: "/images/deliver.svg",
   },
 ];
 
@@ -191,11 +151,10 @@ export default function ProcessSection({
         >
           {eyebrow && (
             <div className="flex items-center gap-2.5">
-              <span
-                className="inline-block h-2 w-2 rotate-45 bg-[#008FDB]"
-                aria-hidden="true"
-              />
-              <span className="h-px w-8 bg-[#008FDB]" aria-hidden="true" />
+              <span className="relative mr-1 h-[10px] w-[34px] shrink-0" aria-hidden="true">
+                <span className="absolute left-0 top-1/2 h-[9px] w-[9px] -translate-y-1/2 rotate-45 bg-[#008FDB]" />
+                <span className="absolute left-[9px] top-1/2 h-px w-[25px] -translate-y-1/2 bg-[#008FDB]" />
+              </span>
               <span className="text-[16px] font-[450] uppercase leading-[26px] tracking-[0.15em] text-[#061426]">
                 {eyebrow}
               </span>
@@ -230,7 +189,17 @@ export default function ProcessSection({
                 isScrollableTrack ? "lg:w-[437.33px]" : "lg:flex-1"
               } ${isScrolled ? "lg:mt-0" : cardOffsets[index] ?? ""}`}
             >
-              {step.icon}
+              {step.iconSrc ? (
+                <Image
+                  src={step.iconSrc}
+                  alt=""
+                  width={64}
+                  height={64}
+                  className="h-16 w-16 object-contain"
+                />
+              ) : (
+                step.icon
+              )}
               <h3 className="mt-5 text-[22px] font-[450] leading-none tracking-normal text-[#061426] sm:text-[24px]">
                 {step.title}
               </h3>

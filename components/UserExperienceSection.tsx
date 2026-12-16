@@ -9,11 +9,10 @@ export default function UserExperienceSection() {
           <div className="flex flex-col justify-between lg:col-span-7">
             <div>
               <div className="flex items-center gap-2.5">
-                <span
-                  className="inline-block h-2 w-2 rotate-45 bg-[#008FDB]"
-                  aria-hidden="true"
-                />
-                <span className="h-px w-8 bg-[#008FDB]" aria-hidden="true" />
+                <span className="relative mr-1 h-[10px] w-[34px] shrink-0" aria-hidden="true">
+                  <span className="absolute left-0 top-1/2 h-[9px] w-[9px] -translate-y-1/2 rotate-45 bg-[#008FDB]" />
+                  <span className="absolute left-[9px] top-1/2 h-px w-[25px] -translate-y-1/2 bg-[#008FDB]" />
+                </span>
                 <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#061426] sm:text-[13px]">
                   User Experience
                 </span>

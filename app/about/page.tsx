@@ -56,7 +56,7 @@ export default function AboutPage() {
         showHeader={false}
         activeHeaderItem="About"
         layout="stacked"
-        backgroundImage="/images/about-hero.jpg"
+        backgroundImage="/images/about-hero.webp"
         heightClass="lg:h-[879px]"
         title={
           <>

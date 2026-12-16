@@ -41,11 +41,10 @@ export default function CtaSection({
 
         <div className="relative z-10 mx-auto w-full max-w-[1664px] px-6 pt-16 sm:px-10 sm:pt-24 lg:px-12 lg:pt-32">
           <div className="flex items-center gap-2.5">
-            <span
-              className="inline-block h-2 w-2 rotate-45 bg-[#35B9FF]"
-              aria-hidden="true"
-            />
-            <span className="h-px w-8 bg-[#35B9FF]" aria-hidden="true" />
+            <span className="relative mr-1 h-[10px] w-[34px] shrink-0" aria-hidden="true">
+              <span className="absolute left-0 top-1/2 h-[9px] w-[9px] -translate-y-1/2 rotate-45 bg-[#35B9FF]" />
+              <span className="absolute left-[9px] top-1/2 h-px w-[25px] -translate-y-1/2 bg-[#35B9FF]" />
+            </span>
             <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white/90">
               {eyebrow}
             </span>

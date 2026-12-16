@@ -71,8 +71,8 @@ export default function ServicesPage() {
       <Hero
         activeHeaderItem="Services"
         layout="stacked"
-        backgroundImage="/images/services-hero.jpg"
-        heightClass="lg:h-[879px]"
+        backgroundImage="/images/services-hero.webp"
+        heightClass="h-[calc(100vh-64px)] lg:h-[879px]"
         eyebrow="CONSULTANCY & SERVICES"
         title="Experience That Makes a Difference."
         subtitle="Practical Expertise. Smarter Processes. Better Outcomes."
@@ -103,7 +103,7 @@ export default function ServicesPage() {
         ctaHref="/services"
         secondaryCtaLabel="Talk to HISS"
         secondaryCtaHref="/contact-us"
-        image="/images/services-overview.jpg"
+        image="/images/services-overview.webp"
         imageAlt="HISS consultancy team reviewing operational plans"
         imageWidthClass="lg:w-[660px]"
         imageHeightClass="lg:h-[660px]"
@@ -128,7 +128,7 @@ export default function ServicesPage() {
         heading={
           <>
             Let&apos;s Understand Your{" "}
-            <span className="text-[#008FDB]">Challenge</span>.
+            <span className="text-[#35B9FF]">Challenge</span>.
           </>
         }
         body={

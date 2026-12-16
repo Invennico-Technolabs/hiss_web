@@ -15,26 +15,26 @@ const INTELLIGENT_PLANNING_STEPS: ProcessStep[] = [
     title: "Understand the Work",
     description:
       "Identify planned activities, operational requirements, task demands and relevant risks.",
-    icon: <Briefcase className="h-8 w-8 stroke-[1.6] text-[#008FDB]" />,
+    icon: <Briefcase className="h-12 w-12 stroke-[1.6] text-[#008FDB]" />,
   },
   {
     title: "Understand the Workforce",
     description:
       "Consider workforce availability, competencies, authorisations, working patterns and resource information.",
-    icon: <Users className="h-8 w-8 stroke-[1.6] text-[#008FDB]" />,
+    icon: <Users className="h-12 w-12 stroke-[1.6] text-[#008FDB]" />,
   },
   {
     title: "Assess and Plan",
     description:
       "Bring workforce and task information together, incorporating fatigue and competency impact assessments to support informed resource planning.",
-    icon: <FileSearch className="h-8 w-8 stroke-[1.6] text-[#008FDB]" />,
+    icon: <FileSearch className="h-12 w-12 stroke-[1.6] text-[#008FDB]" />,
   },
   {
     title: "Review and Improve",
     description:
       "Use shift reporting, performance information and operational outcomes to support learning and future planning decisions.",
     icon: (
-      <ChartNoAxesCombined className="h-8 w-8 stroke-[1.6] text-[#008FDB]" />
+      <ChartNoAxesCombined className="h-12 w-12 stroke-[1.6] text-[#008FDB]" />
     ),
   },
 ];
@@ -45,7 +45,7 @@ export default function IntelligentPlanningPage() {
       <Hero
         activeHeaderItem="Products"
         layout="stacked"
-        backgroundImage="/images/intelligent-planning-hero.png"
+        backgroundImage="/images/intelligent-planning.webp"
         eyebrow="INTELLIGENT PLANNING"
         title={
           <>
@@ -65,7 +65,11 @@ export default function IntelligentPlanningPage() {
       <IntelligentPlanningOverview />
       <PlatformSection />
       <SmarterPlanningSection bordered />
-      <DifferentiatorSection />
+      <DifferentiatorSection
+        showImage
+        imageSrc="/images/fatigueManagment.webp"
+        imageAlt="Fatigue Management Dashboard"
+      />
       <ProcessSection
         eyebrow="How Intelligent Planning Works"
         maxWidthClass="max-w-[1440px]"
@@ -94,20 +98,7 @@ export default function IntelligentPlanningPage() {
           </>
         }
         body={
-          <div className="space-y-4 text-[16px] font-normal leading-[26px] tracking-[0.01em] text-[#656C75]">
-            <p>
-              No two organisations plan their workforce in exactly the same way.
-              Shift patterns, competency requirements, safety procedures, work
-              activities and operating environments all vary.
-            </p>
-            <p>
-              At HISS, we don&apos;t believe organisations should be forced into
-              a rigid, generic planning model. We work collaboratively to
-              understand how your operation works and shape a solution around
-              the requirements that matter. Our modular approach provides a
-              flexible foundation for connected resource planning.
-            </p>
-          </div>
+          "No two organisations plan their workforce in exactly the same way. Shift patterns, competency requirements, safety procedures, work activities and operating environments all vary. At HISS, we don't believe organisations should be forced into a rigid, generic planning model. We work collaboratively to understand how your operation works and shape a solution around the requirements that matter. Our modular approach provides a flexible foundation for connected resource planning."
         }
         highlight={null}
         ctaLabel="Discover Our Approach"

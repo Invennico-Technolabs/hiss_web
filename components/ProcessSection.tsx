@@ -193,9 +193,9 @@ export default function ProcessSection({
                 <Image
                   src={step.iconSrc}
                   alt=""
-                  width={64}
-                  height={64}
-                  className="h-16 w-16 object-contain"
+                  width={48}
+                  height={48}
+                  className="h-12 w-12 object-contain"
                 />
               ) : (
                 step.icon

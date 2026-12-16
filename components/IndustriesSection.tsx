@@ -7,37 +7,37 @@ const INDUSTRIES = [
   {
     id: "rail",
     label: "Rail & Transportation",
-    image: "/images/industries/rail.webp",
+    image: "/images/Industries/rail.webp",
     alt: "Rail and transportation operations",
   },
   {
     id: "infrastructure",
     label: "Infrastructure & Construction",
-    image: "/images/industries/infrasatructure.webp",
+    image: "/images/Industries/infrastructure.webp",
     alt: "Infrastructure and construction operations",
   },
   {
     id: "energy",
     label: "Energy & Utilities",
-    image: "/images/industries/energy.webp",
+    image: "/images/Industries/energy.webp",
     alt: "Energy and utilities operations",
   },
   {
     id: "industrial",
     label: "Industrial Operations",
-    image: "/images/industries/industrial.webp",
+    image: "/images/Industries/industrial.webp",
     alt: "Industrial operations",
   },
   {
     id: "aviation",
     label: "Aviation & Logistics",
-    image: "/images/industries/aviation.webp",
+    image: "/images/Industries/aviation.webp",
     alt: "Aviation and logistics operations",
   },
   {
     id: "other",
     label: "Other Safety-Critical Environments",
-    image: "/images/industries/other.webp",
+    image: "/images/Industries/other.webp",
     alt: "Safety-critical operations",
   },
 ];

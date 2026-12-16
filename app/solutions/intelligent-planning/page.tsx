@@ -1,4 +1,3 @@
-import { Briefcase, ChartNoAxesCombined, FileSearch, Users } from "lucide-react";
 import Hero from "@/components/Hero";
 import IntelligentPlanningOverview from "@/components/IntelligentPlanningOverview";
 import PlatformSection from "@/components/PlatformSection";
@@ -15,27 +14,25 @@ const INTELLIGENT_PLANNING_STEPS: ProcessStep[] = [
     title: "Understand the Work",
     description:
       "Identify planned activities, operational requirements, task demands and relevant risks.",
-    icon: <Briefcase className="h-12 w-12 stroke-[1.6] text-[#008FDB]" />,
+    iconSrc: "/images/intelligent-card/work.svg",
   },
   {
     title: "Understand the Workforce",
     description:
       "Consider workforce availability, competencies, authorisations, working patterns and resource information.",
-    icon: <Users className="h-12 w-12 stroke-[1.6] text-[#008FDB]" />,
+    iconSrc: "/images/intelligent-card/workforce.svg",
   },
   {
     title: "Assess and Plan",
     description:
       "Bring workforce and task information together, incorporating fatigue and competency impact assessments to support informed resource planning.",
-    icon: <FileSearch className="h-12 w-12 stroke-[1.6] text-[#008FDB]" />,
+    iconSrc: "/images/intelligent-card/plan.svg",
   },
   {
     title: "Review and Improve",
     description:
       "Use shift reporting, performance information and operational outcomes to support learning and future planning decisions.",
-    icon: (
-      <ChartNoAxesCombined className="h-12 w-12 stroke-[1.6] text-[#008FDB]" />
-    ),
+    iconSrc: "/images/intelligent-card/improve.svg",
   },
 ];
 

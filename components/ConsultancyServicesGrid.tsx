@@ -164,9 +164,7 @@ export default function ConsultancyServicesGrid() {
 
               <div className="mt-8">
                 <Link
-                  href={`/under-construction?page=${encodeURIComponent(
-                    card.title
-                  )}`}
+                  href="/contact-us"
                   className="inline-flex w-fit items-center gap-2.5 text-[15px] font-medium leading-[24px] text-[#008FDB] transition-opacity hover:opacity-80"
                 >
                   <span>Discuss This Service</span>

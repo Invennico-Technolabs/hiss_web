@@ -20,10 +20,9 @@ export default function BespokeSolutionsPage() {
             Your Challenges. Our <span className="text-[#008FDB]">Innovation</span>.
           </>
         }
-        primaryCtaLabel="Explore Our Capabilities"
-        primaryCtaHref="#bespoke-solutions-overview"
-        secondaryCtaLabel="Discuss Your Project"
-        secondaryCtaHref="/contact-us"
+        subtitle="We design software around your organisation, your people and your processes. From a new application to connecting existing systems, we work with you to create a solution that fits."
+        primaryCtaLabel="Discuss a Project"
+        primaryCtaHref="/contact-us"
       />
 
       <IntelligentPlanningOverview
@@ -51,8 +50,8 @@ export default function BespokeSolutionsPage() {
             operational performance and continual improvement.
           </p>
         }
-        primaryCtaLabel="Explore the Possibilities"
-        primaryCtaHref="/under-construction?page=Bespoke+Solutions"
+        primaryCtaLabel="Discuss Your Requirements"
+        primaryCtaHref="/contact-us"
         secondaryCtaLabel="Discuss Bespoke Solutions"
         secondaryCtaHref="/contact-us"
       />

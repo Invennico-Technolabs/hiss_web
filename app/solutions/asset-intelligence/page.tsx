@@ -76,13 +76,14 @@ export default function AssetIntelligencePage() {
         eyebrow="ASSET INTELLIGENCE"
         title={
           <>
-            From Information to <span className="text-[#35B9FF]">Action</span>.
+            Understand your <span className="text-[#35B9FF]">assets</span>.
+            <br />
+            Improve their <span className="text-[#35B9FF]">performance</span>.
           </>
         }
-        primaryCtaLabel="Explore Asset Intelligence"
-        primaryCtaHref="#asset-intelligence-overview"
-        secondaryCtaLabel="Discuss Your Requirements"
-        secondaryCtaHref="/contact-us"
+        subtitle="Connect asset, maintenance and operational information to support better decisions, improve visibility and identify opportunities for improvement."
+        primaryCtaLabel="Discuss Your Requirements"
+        primaryCtaHref="/contact-us"
       />
 
       <IntelligentPlanningOverview
@@ -178,8 +179,8 @@ export default function AssetIntelligencePage() {
             continual improvement.
           </p>
         }
-        primaryCtaLabel="Explore the Possibilities"
-        primaryCtaHref="/under-construction?page=Asset+Intelligence"
+        primaryCtaLabel="Discuss Your Requirements"
+        primaryCtaHref="/contact-us"
         secondaryCtaLabel="Discuss Asset Intelligence"
         secondaryCtaHref="/contact-us"
       />

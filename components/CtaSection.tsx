@@ -21,7 +21,7 @@ export default function CtaSection({
   primaryCtaLabel = "Get in Touch",
   primaryCtaHref = "/contact-us",
   secondaryCtaLabel,
-  secondaryCtaHref = "/under-construction",
+  secondaryCtaHref = "/contact-us",
 }: CtaSectionProps) {
   return (
     <section id="contact" className="w-full bg-white p-2 sm:p-4">

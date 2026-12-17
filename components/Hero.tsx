@@ -36,7 +36,7 @@ export default function Hero({
   showActions = true,
   primaryCtaLabel = "Explore Our Products",
   primaryCtaHref = "/#products",
-  secondaryCtaLabel = "Talk to HISS",
+  secondaryCtaLabel,
   secondaryCtaHref = "/contact-us",
   scrollDownHref,
   heightClass = "lg:h-[calc(100vh-32px)] lg:min-h-[680px] lg:max-h-[1048px]",
@@ -52,13 +52,15 @@ export default function Hero({
         iconClassName="h-5 w-5 stroke-[1.75]"
       />
 
-      <Link
-        href={secondaryCtaHref}
-        className="inline-flex items-center gap-2.5 text-[18px] font-medium leading-[26px] tracking-normal text-white transition-colors hover:text-[#35B9FF] ml-4"
-      >
-        <span>{secondaryCtaLabel}</span>
-        <ArrowRight className="h-4 w-4" />
-      </Link>
+      {secondaryCtaLabel && secondaryCtaHref && (
+        <Link
+          href={secondaryCtaHref}
+          className="inline-flex items-center gap-2.5 text-[18px] font-medium leading-[26px] tracking-normal text-white transition-colors hover:text-[#35B9FF] ml-4"
+        >
+          <span>{secondaryCtaLabel}</span>
+          <ArrowRight className="h-4 w-4" />
+        </Link>
+      )}
     </div>
   );
 
@@ -148,19 +150,24 @@ export default function Hero({
                 </h1>
 
                 {showTagline && (
-                  <p className="mt-5 flex min-h-[29px] w-full flex-wrap items-center gap-x-4 gap-y-2 text-[16px] font-[450] leading-none tracking-[0.02em] text-[#35B9FF] sm:text-[18px] lg:text-[20px]">
-                    <span>Intelligent Software</span>
-                    <span
-                      className="inline-block h-1.5 w-1.5 rotate-45 bg-white"
-                      aria-hidden="true"
-                    />
-                    <span>Intuitive Design</span>
-                    <span
-                      className="inline-block h-1.5 w-1.5 rotate-45 bg-white"
-                      aria-hidden="true"
-                    />
-                    <span>Meaningful Outcomes</span>
-                  </p>
+                  <>
+                    <p className="mt-5 flex min-h-[29px] w-full flex-wrap items-center gap-x-4 gap-y-2 text-[16px] font-[450] leading-none tracking-[0.02em] text-[#35B9FF] sm:text-[18px] lg:text-[20px]">
+                      <span>Intelligent Software</span>
+                      <span
+                        className="inline-block h-1.5 w-1.5 rotate-45 bg-white"
+                        aria-hidden="true"
+                      />
+                      <span>Intuitive Design</span>
+                      <span
+                        className="inline-block h-1.5 w-1.5 rotate-45 bg-white"
+                        aria-hidden="true"
+                      />
+                      <span>Meaningful Outcomes</span>
+                    </p>
+                    <p className="mt-4 text-[16px] font-medium leading-[26px] tracking-[0.01em] text-white/90 sm:text-[18px] lg:text-[20px] lg:leading-[30px]">
+                      We solve complex operational challenges with software that adapts to your organisation.
+                    </p>
+                  </>
                 )}
               </div>
 

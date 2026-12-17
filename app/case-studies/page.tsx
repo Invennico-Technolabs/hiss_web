@@ -13,7 +13,6 @@ const CASE_STUDY_EXAMPLES: CaseStudy[] = [
     alt: "Machine Performance Intelligence case study",
     cardBg: "bg-[#E8EEF4]",
     imageFirst: true,
-    tags: ["DIGITAL TRANSFORMATION", "SMART INFRASTRUCTURE"],
   },
   {
     title: "Smart Mapping & Operational Visibility",
@@ -21,7 +20,6 @@ const CASE_STUDY_EXAMPLES: CaseStudy[] = [
     alt: "Smart Mapping & Operational Visibility case study",
     cardBg: "bg-[#F7ECF2]",
     imageFirst: false,
-    tags: ["DIGITAL TRANSFORMATION", "MAPPING"],
   },
   {
     title: "Environmental Intelligence & Sand Mitigation",
@@ -29,7 +27,6 @@ const CASE_STUDY_EXAMPLES: CaseStudy[] = [
     alt: "Environmental Intelligence & Sand Mitigation case study",
     cardBg: "bg-[#F3F0DF]",
     imageFirst: true,
-    tags: ["ASSET INTELLIGENCE", "PREDICTIVE SOLUTIONS"],
   },
 ];
 

@@ -53,6 +53,27 @@ export default function PillButton({
     setShifts(null);
   };
 
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    onClick?.();
+    if (!href || !href.includes("#")) return;
+
+    const [targetPath, hash] = href.split("#");
+    const currentPath = window.location.pathname;
+    if (!hash || (targetPath && targetPath !== currentPath)) return;
+
+    const target = document.getElementById(hash);
+    if (!target) return;
+
+    e.preventDefault();
+    const headerOffset = window.innerWidth >= 640 ? 92 : 72;
+    const targetTop = target.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({
+      top: Math.max(0, targetTop - headerOffset),
+      behavior: "smooth",
+    });
+    window.history.replaceState(null, "", `#${hash}`);
+  };
+
   const content = (
     <>
       <span
@@ -87,7 +108,7 @@ export default function PillButton({
       <Link
         ref={containerRef}
         href={href}
-        onClick={onClick}
+        onClick={handleLinkClick}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
         className={`inline-flex items-center ${className}`}

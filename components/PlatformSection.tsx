@@ -26,18 +26,21 @@ const PLATFORM_MODULES: PlatformModule[] = [
     title: "Fleet\nPlanning",
     color: "#F0F1F2",
     position: { left: "21.9%", top: "15.5%" },
+    href: "/solutions/intelligent-planning",
   },
   {
     id: "network-planning",
     title: "Network\nPlanning",
     color: "#F0F1F2",
     position: { left: "6.1%", top: "32.7%" },
+    href: "/solutions/intelligent-planning",
   },
   {
     id: "maintenance-planning",
     title: "Maintenance\nPlanning",
     color: "#F0F1F2",
     position: { left: "21.9%", top: "49.7%" },
+    href: "/solutions/intelligent-planning",
   },
   {
     id: "shift-reporting",
@@ -51,6 +54,7 @@ const PLATFORM_MODULES: PlatformModule[] = [
     title: "Intelligent\nPlanning",
     color: "#A8D3E9",
     position: { left: "37.8%", top: "32.7%" },
+    href: "/solutions/intelligent-planning",
   },
   {
     id: "competency-management",
@@ -71,6 +75,7 @@ const PLATFORM_MODULES: PlatformModule[] = [
     title: "Worksite\nPlanning",
     color: "#F0F1F2",
     position: { left: "69.5%", top: "32.7%" },
+    href: "/solutions/intelligent-planning",
   },
 ];
 
@@ -80,6 +85,14 @@ function ModuleHexagon({
   mod: PlatformModule;
 }) {
   const router = useRouter();
+
+  const clickableModules = [
+    "fatigue-management",
+    "competency-management",
+    "performance",
+    "shift-reporting",
+  ];
+  const isClickable = clickableModules.includes(mod.id);
 
   return (
     <button
@@ -97,10 +110,16 @@ function ModuleHexagon({
         font-medium
         leading-[1.4]
         text-[#111827]
-        transition-transform
+        transition-all
         duration-300
+        ease-out
+        ${isClickable ? "cursor-pointer" : "cursor-default"}
+        hover:scale-[1.02]
+        hover:shadow-xl
         focus:outline-none
-        ${mod.href ? "cursor-pointer" : "cursor-default"}
+        focus:scale-[1.02]
+        focus:shadow-xl
+        z-10
       `}
       style={{
         left: mod.position.left,
@@ -108,6 +127,7 @@ function ModuleHexagon({
         backgroundColor: mod.color,
         clipPath:
           "polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)",
+        filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.1))",
       }}
     >
       <span className="whitespace-pre-line px-2">
@@ -148,8 +168,8 @@ export default function PlatformSection() {
 
         {/* Desktop Honeycomb Grid */}
         <div className="mt-14 hidden xl:block">
-          <div className="mx-auto w-full max-w-[962px] overflow-x-auto">
-            <div className="relative mx-auto aspect-[962/517] min-w-[620px] w-full">
+          <div className="mx-auto w-full max-w-[962px] overflow-hidden">
+            <div className="relative mx-auto aspect-[962/517] min-w-[620px] w-full pt-12">
               {PLATFORM_MODULES.map((mod) => (
                 <ModuleHexagon
                   key={mod.id}
@@ -162,47 +182,64 @@ export default function PlatformSection() {
 
         {/* Tablet & Mobile Responsive Grid */}
         <div className="mt-12 xl:hidden">
-          <div className="mx-auto w-full max-w-[962px] overflow-x-auto">
-            <div className="relative mx-auto aspect-[962/517] min-w-[320px] w-full">
-              {PLATFORM_MODULES.map((mod) => (
-                <button
-                  key={mod.id}
-                  type="button"
-                  onClick={() => {
-                    if (mod.href) {
-                      window.location.href = mod.href;
-                    }
-                  }}
-                  className={`
-                    absolute
-                    flex
-                    h-[33%]
-                    w-[20.2%]
-                    items-center
-                    justify-center
-                    text-center
-                    text-[clamp(8px,2vw,12px)]
-                    font-medium
-                    leading-[1.4]
-                    text-[#111827]
-                    transition-transform
-                    duration-300
-                    focus:outline-none
-                    ${mod.href ? "cursor-pointer" : "cursor-default"}
-                  `}
-                  style={{
-                    left: mod.position.left,
-                    top: mod.position.top,
-                    backgroundColor: mod.color,
-                    clipPath:
-                      "polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)",
-                  }}
-                >
-                  <span className="whitespace-pre-line px-2">
-                    {mod.title}
-                  </span>
-                </button>
-              ))}
+          <div className="mx-auto w-full max-w-[962px] overflow-hidden">
+            <div className="relative mx-auto aspect-[962/517] min-w-[320px] w-full pt-12">
+              {PLATFORM_MODULES.map((mod) => {
+                const clickableModules = [
+                  "fatigue-management",
+                  "competency-management",
+                  "performance",
+                  "shift-reporting",
+                ];
+                const isClickable = clickableModules.includes(mod.id);
+
+                return (
+                  <button
+                    key={mod.id}
+                    type="button"
+                    onClick={() => {
+                      if (mod.href) {
+                        window.location.href = mod.href;
+                      }
+                    }}
+                    className={`
+                      absolute
+                      flex
+                      h-[33%]
+                      w-[20.2%]
+                      items-center
+                      justify-center
+                      text-center
+                      text-[clamp(8px,2vw,12px)]
+                      font-medium
+                      leading-[1.4]
+                      text-[#111827]
+                      transition-all
+                      duration-300
+                      ease-out
+                      ${isClickable ? "cursor-pointer" : "cursor-default"}
+                      hover:scale-[1.02]
+                      hover:shadow-xl
+                      focus:outline-none
+                      focus:scale-[1.02]
+                      focus:shadow-xl
+                      z-10
+                    `}
+                    style={{
+                      left: mod.position.left,
+                      top: mod.position.top,
+                      backgroundColor: mod.color,
+                      clipPath:
+                        "polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)",
+                      filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.1))",
+                    }}
+                  >
+                    <span className="whitespace-pre-line px-2">
+                      {mod.title}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>

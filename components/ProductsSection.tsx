@@ -11,20 +11,42 @@ export default function ProductsSection() {
   const trackRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
   const dragStateRef = useRef({ isDown: false, startX: 0, startScrollLeft: 0 });
+  const sectionRef = useRef<HTMLElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [mounted, setMounted] = useState(false);
   const [animationState, setAnimationState] = useState(() => {
-    // Initialize based on window size to avoid setState in effect
-    return typeof window !== 'undefined' && window.innerWidth >= 1024 ? 6 : 0;
+    // Initialize to 6 on server (no animation) to avoid hydration mismatch
+    return 6;
   });
 
   useEffect(() => {
+    const timeout = setTimeout(() => setMounted(true), 0);
+    // Set scroll-margin-top based on screen size
+    const updateScrollMargin = () => {
+      if (sectionRef.current) {
+        sectionRef.current.style.scrollMarginTop = window.innerWidth >= 640 ? '92px' : '72px';
+      }
+    };
+    updateScrollMargin();
+    window.addEventListener('resize', updateScrollMargin);
+    return () => {
+      clearTimeout(timeout);
+      window.removeEventListener('resize', updateScrollMargin);
+    };
+  }, []);
+
+  useEffect(() => {
     // Sequential animation for mobile view only
+    if (!mounted) return;
     const isMobile = window.innerWidth < 1024;
     if (!isMobile) {
       return;
     }
 
-    const intervals: NodeJS.Timeout[] = [];
+    // Reset to 0 for mobile animation - wrapped in timeout to avoid setState in effect warning
+    const resetTimeout = setTimeout(() => setAnimationState(0), 0);
+
+    const intervals: NodeJS.Timeout[] = [resetTimeout];
 
     // Animation sequence: 1st details, 1st image, 2nd details, 2nd image, 3rd details, 3rd image
     for (let i = 1; i <= 6; i++) {
@@ -47,7 +69,7 @@ export default function ProductsSection() {
       intervals.forEach(clearTimeout);
       window.removeEventListener('resize', handleResize);
     };
-  }, []);
+  }, [mounted]);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -128,6 +150,7 @@ export default function ProductsSection() {
 
   return (
     <section
+      ref={sectionRef}
       id="products"
       className="w-full bg-white py-16 sm:py-20 lg:py-24"
     >
@@ -152,7 +175,7 @@ export default function ProductsSection() {
         <div className="flex flex-col gap-8 px-6 pb-4 lg:hidden">
           {/* Slide 1: Intelligent Planning */}
           <div className="flex flex-col gap-4">
-            <article className={`flex flex-col justify-between rounded-[20px] bg-[#E7F3EE] p-7 transition-all duration-700 ease-out ${animationState >= 1 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            <article className={`flex flex-col justify-between rounded-[20px] bg-[#E7F3EE] p-7 transition-all duration-700 ease-out ${mounted && animationState >= 1 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
               <div>
                 <Image
                   src="/images/intelligent-planning-icon.svg"
@@ -191,7 +214,7 @@ export default function ProductsSection() {
               </Link>
             </article>
 
-            <div className={`flex w-full items-center justify-center rounded-[20px] bg-[#F4F2E4] p-6 transition-all duration-700 ease-out ${animationState >= 2 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            <div className={`flex w-full items-center justify-center rounded-[20px] bg-[#F4F2E4] p-6 transition-all duration-700 ease-out ${mounted && animationState >= 2 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
               <Image
                 src="/images/HomeProduct/intelligetPlanning.svg"
                 alt="Intelligent Planning"
@@ -204,7 +227,7 @@ export default function ProductsSection() {
 
           {/* Slide 2: Bespoke Solutions */}
           <div className="flex flex-col gap-4">
-            <article className={`flex flex-col justify-between rounded-[20px] bg-[#F9F5E8] p-7 transition-all duration-700 ease-out ${animationState >= 3 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            <article className={`flex flex-col justify-between rounded-[20px] bg-[#F9F5E8] p-7 transition-all duration-700 ease-out ${mounted && animationState >= 3 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
               <div>
                 <Image
                   src="/images/bespoke-solutions-icon.svg"
@@ -238,7 +261,7 @@ export default function ProductsSection() {
               </Link>
             </article>
 
-            <div className={`flex w-full items-center justify-center rounded-[20px] bg-[#FDF5F5] p-6 transition-all duration-700 ease-out ${animationState >= 4 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            <div className={`flex w-full items-center justify-center rounded-[20px] bg-[#FDF5F5] p-6 transition-all duration-700 ease-out ${mounted && animationState >= 4 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
               <Image
                 src="/images/HomeProduct/bespokeSolution.svg"
                 alt="Bespoke Solutions"
@@ -251,7 +274,7 @@ export default function ProductsSection() {
 
           {/* Slide 3: Asset Intelligence */}
           <div className="flex flex-col gap-4">
-            <article className={`flex flex-col justify-between rounded-[20px] bg-[#F7F2FC] p-7 transition-all duration-700 ease-out ${animationState >= 5 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            <article className={`flex flex-col justify-between rounded-[20px] bg-[#F7F2FC] p-7 transition-all duration-700 ease-out ${mounted && animationState >= 5 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
               <div>
                 <Image
                   src="/images/asset-intelligence-icon.png"
@@ -285,7 +308,7 @@ export default function ProductsSection() {
               </Link>
             </article>
 
-            <div className={`flex w-full items-center justify-center rounded-[20px] bg-[#EFF6EA] p-6 transition-all duration-700 ease-out ${animationState >= 6 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+            <div className={`flex w-full items-center justify-center rounded-[20px] bg-[#EFF6EA] p-6 transition-all duration-700 ease-out ${mounted && animationState >= 6 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
               <Image
                 src="/images/HomeProduct/assetIntelligent.svg"
                 alt="Asset Intelligence"

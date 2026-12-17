@@ -65,14 +65,39 @@ export default function Header({
     return () => window.removeEventListener("scroll", handleScroll);
   }, [stickyOnScroll]);
 
+  // Prevent body scroll when mobile menu is open
+  useEffect(() => {
+    if (mobileOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileOpen]);
+
   const isLight = variant === "light" || scrolled;
   const textBase = isLight ? "text-[#061426]" : "text-white";
 
   return (
-    <header
+    <>
+      {(scrolled || mobileOpen) && (
+        <div
+          aria-hidden="true"
+          className={
+            variant === "light"
+              ? "h-[72px] sm:h-[92px]"
+              : "h-[72px] sm:h-[84px]"
+          }
+        />
+      )}
+      <header
       className={`w-full z-50 transition-colors duration-200 ${
         scrolled
           ? "fixed inset-x-0 top-0 bg-white/95 shadow-sm backdrop-blur-md"
+          : mobileOpen
+          ? "fixed inset-x-0 top-0 bg-[#0b1320]/95 shadow-sm backdrop-blur-md"
           : "relative"
       }`}
     >
@@ -266,6 +291,7 @@ export default function Header({
           </div>
         </div>
       )}
-    </header>
+      </header>
+    </>
   );
 }

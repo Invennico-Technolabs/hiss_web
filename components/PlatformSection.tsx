@@ -112,24 +112,20 @@ function ModuleHexagon({ mod }: { mod: PlatformModule }) {
         font-medium
         leading-[1.4]
         text-[#111827]
-        transition-[translate,scale,filter]
+        transition-[translate,filter]
         duration-200
         ease-out
         ${isClickable ? "cursor-pointer" : "cursor-default"}
         hover:z-20
         hover:-translate-y-0.5
-        hover:scale-[1.025]
-        hover:[filter:drop-shadow(0_2px_8px_rgba(0,143,219,0.35))]
+        hover:[filter:drop-shadow(0_2px_6px_rgba(0,143,219,0.3))]
         focus:outline-none
         focus-visible:z-20
         focus-visible:-translate-y-0.5
-        focus-visible:scale-[1.025]
-        focus-visible:[filter:drop-shadow(0_2px_8px_rgba(0,143,219,0.35))]
+        focus-visible:[filter:drop-shadow(0_2px_6px_rgba(0,143,219,0.3))]
         motion-reduce:transition-none
         motion-reduce:hover:translate-y-0
-        motion-reduce:hover:scale-100
         motion-reduce:focus-visible:translate-y-0
-        motion-reduce:focus-visible:scale-100
         xl:text-[clamp(10px,1.4vw,14px)]
       `}
       style={{ left: mod.position.left, top: mod.position.top }}

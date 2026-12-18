@@ -56,7 +56,7 @@ const DEFAULT_STEPS: ProcessStep[] = [
     iconSrc: "/images/understand.svg",
   },
   {
-    title: "Analyze",
+    title: "Analyse",
     description:
       "We connect relevant data, processes and systems to uncover meaningful insights and opportunities for improvement.",
     iconSrc: "/images/analyze.svg",

@@ -36,7 +36,7 @@ export default function ShiftReportingPage() {
       <Header variant="light" activeItem="Products" />
 
       <section className="w-full bg-white px-2 pb-2 sm:px-4 sm:pb-4">
-        <div className="mx-auto flex min-h-[540px] w-full max-w-[1888px] items-center rounded-[20px] border border-[#E5E7EB]/60 bg-[#F8FAFC] sm:rounded-[24px] lg:min-h-[680px]">
+        <div className="mx-auto flex min-h-[540px] w-full items-center rounded-[20px] border border-[#E5E7EB]/60 bg-[#F8FAFC] sm:rounded-[24px] lg:min-h-[680px]">
           <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center justify-between gap-10 px-6 py-14 sm:px-10 lg:flex-row lg:gap-12 lg:px-12 lg:py-16">
             <div className="w-full lg:max-w-[680px]">
               <p className="text-[13px] font-medium uppercase leading-[22px] tracking-[0.12em] text-[#008FDB] sm:text-[14px]">

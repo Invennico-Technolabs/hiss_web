@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MapPin } from "lucide-react";
 
 const LINKEDIN_URL = "https://www.linkedin.com/company/147032770";
 
@@ -33,22 +34,31 @@ export default function ContactSection() {
         enquiries@hisstech.co
       </a>
 
-      <a
-        href={LINKEDIN_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-9 inline-flex items-center gap-2.5 text-[16px] font-[450] leading-[26px] tracking-[0.01em] text-[#061426] transition-colors hover:text-[#008FDB]"
-      >
-        <svg
-          viewBox="0 0 24 24"
-          fill="currentColor"
-          className="h-5 w-5"
-          aria-hidden="true"
+      <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[16px] font-[450] leading-[26px] tracking-[0.01em] text-[#061426]">
+        <a
+          href={LINKEDIN_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2.5 transition-colors hover:text-[#008FDB]"
         >
-          <path d="M3.2 8.6h4v12.2h-4V8.6ZM5.2 2.8a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 0 1 0-4.6ZM9.7 8.6h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6.1v6.4h-4v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8h-4V8.6h-.4Z" />
-        </svg>
-        <span>LinkedIn</span>
-      </a>
+          <svg
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            className="h-5 w-5"
+            aria-hidden="true"
+          >
+            <path d="M3.2 8.6h4v12.2h-4V8.6ZM5.2 2.8a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 0 1 0-4.6ZM9.7 8.6h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6.1v6.4h-4v-5.7c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8h-4V8.6h-.4Z" />
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+
+        <span className="h-1 w-1 rounded-full bg-[#CBD5E1]" aria-hidden="true" />
+
+        <span className="inline-flex items-center gap-2.5">
+          <MapPin className="h-5 w-5 stroke-2" aria-hidden="true" />
+          <span>Leeds, UK</span>
+        </span>
+      </div>
 
       <p className="mt-9 text-[14px] font-normal leading-[24px] tracking-[0.01em] text-[#656C75] sm:text-[16px]">
         We handle your information in accordance with our{" "}

@@ -1,38 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
-
-interface ServiceCard {
-  title: string;
-  description: string;
-  imageSrc: string;
-}
-
-const SERVICE_CARDS: ServiceCard[] = [
-  {
-    title: "Operational Excellence",
-    description: "Improving processes, efficiency and operational performance.",
-    imageSrc: "/images/operational.svg",
-  },
-  {
-    title: "Asset & Maintenance Management",
-    description:
-      "Supporting maintenance strategies, asset performance and lifecycle planning.",
-    imageSrc: "/images/asset.svg",
-  },
-  {
-    title: "Safety, Quality & Management Systems",
-    description:
-      "Management systems, audits, operational assurance and continual improvement.",
-    imageSrc: "/images/safety.svg",
-  },
-  {
-    title: "Digital Transformation & Data Strategy",
-    description:
-      "Helping organisations improve processes, connect information and make better use of technology.",
-    imageSrc: "/images/digital.svg",
-  },
-];
+import { CONSULTANCY_CARDS } from "@/components/ConsultancyServicesGrid";
 
 export default function ServicesSection() {
   return (
@@ -69,55 +37,35 @@ export default function ServicesSection() {
           </span>
         </p>
 
-        <div className="mt-10 grid grid-cols-1 gap-4 lg:min-h-[584px] lg:grid-cols-3">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-2">
-            {SERVICE_CARDS.map((card) => (
-              <article
-                key={card.title}
-                className="flex min-h-[250px] flex-col justify-between rounded-[20px] bg-[#F5F6F7] p-7 sm:p-8 lg:h-[284px]"
-              >
-                <div>
-                  <Image
-                    src={card.imageSrc}
-                    alt=""
-                    width={64}
-                    height={64}
-                    className="h-16 w-16 object-contain"
-                  />
-                </div>
-
-                <div className="mt-6">
-                  <h3 className="text-[22px] font-medium leading-[32px] tracking-[0.01em] text-black sm:text-[24px] sm:leading-[38px]">
-                    {card.title}
-                  </h3>
-                  <p className="mt-2.5 text-[15px] font-normal leading-[24px] tracking-[0.01em] text-[#656C75]">
-                    {card.description}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <article className="flex min-h-[320px] flex-col justify-between rounded-[20px] bg-[#061426] p-7 text-white sm:p-8 lg:h-[584px]">
-            <div>
-              <CheckCircle2 className="h-16 w-16 stroke-[1.35] text-[#008FDB]" />
-              <h3 className="mt-8 text-[22px] font-medium leading-[32px] tracking-[0.01em] text-white sm:text-[24px]">
-                Collaborative problem-solving
-              </h3>
-              <p className="mt-3 text-[16px] font-normal leading-[26px] tracking-[0.01em] text-white/75">
-                The best answers are built alongside the people who understand
-                the challenge.
-              </p>
-            </div>
-
-            <Link
-              href="/services"
-              className="mt-10 inline-flex w-fit items-center gap-2.5 text-[16px] font-medium leading-[24px] tracking-[0.01em] text-[#008FDB] transition-opacity hover:opacity-80"
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {CONSULTANCY_CARDS.map((card) => (
+            <article
+              key={card.id}
+              className="flex flex-col rounded-[20px] bg-[#F5F6F7] p-7 sm:p-8"
             >
-              <span>Explore Our Services</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </article>
+              <Image
+                src={card.icon}
+                alt=""
+                width={48}
+                height={48}
+                className="h-12 w-12 object-contain"
+              />
+
+              <h3 className="mt-6 text-[20px] font-medium leading-[32px] tracking-[0.01em] text-black sm:text-[22px] sm:leading-[34px]">
+                {card.title}
+              </h3>
+
+              <p className="mt-2.5 text-[15px] font-normal leading-[26px] tracking-[0.01em] text-[#656C75] sm:text-[16px]">
+                {card.summary}..
+                <Link
+                  href={`/services#${card.id}`}
+                  className="font-semibold text-[#008FDB] underline-offset-4 hover:underline"
+                >
+                  more<span className="sr-only"> about {card.title}</span>
+                </Link>
+              </p>
+            </article>
+          ))}
         </div>
       </div>
     </section>

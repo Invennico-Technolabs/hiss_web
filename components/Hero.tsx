@@ -71,7 +71,7 @@ export default function Hero({
       }`}
     >
       <div
-        className={`relative mx-auto flex min-h-[400px] w-full max-w-[1888px] flex-col justify-between overflow-hidden rounded-[20px] bg-[#0B1220] text-white sm:min-h-[640px] sm:rounded-[24px] ${heightClass}`}
+        className={`relative mx-auto flex min-h-[400px] w-full flex-col justify-between overflow-hidden rounded-[20px] bg-[#0B1220] text-white sm:min-h-[640px] sm:rounded-[24px] ${heightClass}`}
       >
         <Image
           src={backgroundImage}

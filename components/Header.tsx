@@ -21,19 +21,19 @@ const NAV_ITEMS = [
 const PRODUCT_ITEMS = [
   {
     label: "INTELLIGENT PLANNING",
-    description: "Resources & Shift planning for safety critical operations.",
+    description: "Resource and shift planning for safety-critical operations.",
     icon: "/images/intelligent-planning-icon.svg",
     href: "/solutions/intelligent-planning",
   },
   {
     label: "ASSET INTELLIGENCE",
-    description: "Connect assets, maintainance and operational informations.",
+    description: "Connect asset, maintenance and operational information.",
     icon: "/images/asset-intelligence-icon.png",
     href: "/solutions/asset-intelligence",
   },
   {
     label: "BESPOKE SOLUTIONS",
-    description: "Software design around your business.",
+    description: "Software designed around your business.",
     icon: "/images/bespoke-solutions-icon.svg",
     href: "/solutions/bespoke-solutions",
   },
@@ -102,7 +102,7 @@ export default function Header({
       }`}
     >
       <div
-        className={`mx-auto flex h-[72px] w-full max-w-[1920px] items-center justify-between gap-4 px-4 sm:px-8 lg:px-12 xl:px-20 ${
+        className={`mx-auto flex h-[72px] w-full items-center justify-between gap-4 px-4 sm:px-8 lg:px-12 xl:px-20 ${
           isLight ? "sm:h-[92px]" : "sm:h-[84px]"
         }`}
       >

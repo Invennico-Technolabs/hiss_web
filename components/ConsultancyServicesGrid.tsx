@@ -2,11 +2,25 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
-const CONSULTANCY_CARDS = [
+export interface ConsultancyService {
+  id: string;
+  icon: string;
+  title: string;
+  subtitle: string;
+  /** Shortened text for the homepage card, followed by a "more" link. */
+  summary: string;
+  paragraphs: string[];
+  bullets: string[];
+}
+
+export const CONSULTANCY_CARDS: ConsultancyService[] = [
   {
+    id: "operational-excellence",
     icon: "/images/services-icons/icon-8/opration.svg",
     title: "Operational Excellence & Continuous Improvement",
     subtitle: "Improving the Way Organisations Work.",
+    summary:
+      "We work with clients to understand operational challenges, identify inefficiencies and develop practical improvements",
     paragraphs: [
       "We work with clients to understand operational challenges, identify inefficiencies and develop practical improvements.",
       "Our focus is on making processes more effective, improving performance and supporting sustainable change.",
@@ -20,9 +34,12 @@ const CONSULTANCY_CARDS = [
     ],
   },
   {
+    id: "asset-maintenance-management",
     icon: "/images/services-icons/icon-9/Frame.svg",
     title: "Asset & Maintenance Management",
     subtitle: "Making Better Decisions Across the Asset Lifecycle.",
+    summary:
+      "We support organisations in improving asset performance, maintenance strategies and operational decision-making",
     paragraphs: [
       "We support organisations in improving asset performance, maintenance strategies and operational decision-making.",
       "Combining industry experience with data-driven approaches, we help clients understand asset challenges and identify opportunities for improvement.",
@@ -36,9 +53,12 @@ const CONSULTANCY_CARDS = [
     ],
   },
   {
+    id: "safety-quality-management-systems",
     icon: "/images/services-icons/icon-10/Frame.svg",
     title: "Safety, Quality & Management Systems",
     subtitle: "Practical Systems That Support Better Performance.",
+    summary:
+      "Effective management systems should support operations rather than create unnecessary administration",
     paragraphs: [
       "Effective management systems should support operations rather than create unnecessary administration.",
       "HISS provides consultancy to help organisations develop, review and improve management systems, processes and assurance arrangements.",
@@ -52,9 +72,12 @@ const CONSULTANCY_CARDS = [
     ],
   },
   {
+    id: "digital-transformation-data-strategy",
     icon: "/images/services-icons/icon-11/Frame.svg",
     title: "Digital Transformation & Data Strategy",
     subtitle: "Turning Digital Opportunities into Practical Improvements.",
+    summary:
+      "We help organisations understand how technology and data can improve the way they operate. Our approach begins with understanding existing processes and information flows, identifying where",
     paragraphs: [
       "We help organisations understand how technology and data can improve the way they operate.",
       "Our approach begins with understanding existing processes and information flows, identifying where digital solutions can deliver meaningful value.",
@@ -68,9 +91,12 @@ const CONSULTANCY_CARDS = [
     ],
   },
   {
+    id: "human-performance-operational-risk",
     icon: "/images/services-icons/icon-12/Frame.svg",
     title: "Human Performance & Operational Risk",
     subtitle: "Understanding the Relationship Between People, Tasks and Risk.",
+    summary:
+      "We support organisations in understanding how task demands, competency requirements, fatigue considerations and human factors influence operational performance",
     paragraphs: [
       "People are central to safe and effective operations.",
       "We support organisations in understanding how task demands, competency requirements, fatigue considerations and human factors influence operational performance.",
@@ -84,9 +110,12 @@ const CONSULTANCY_CARDS = [
     ],
   },
   {
+    id: "technical-specialist-advisory",
     icon: "/images/services-icons/icon-13/Frame.svg",
     title: "Technical & Specialist Advisory",
     subtitle: "Experienced Support for Complex Challenges.",
+    summary:
+      "We work with organisations requiring specialist operational, engineering and technical expertise. Our approach is collaborative and focused on helping clients understand problems",
     paragraphs: [
       "We work with organisations requiring specialist operational, engineering and technical expertise.",
       "Our approach is collaborative and focused on helping clients understand problems, evaluate options and implement practical improvements.",
@@ -123,8 +152,9 @@ export default function ConsultancyServicesGrid() {
         <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-2">
           {CONSULTANCY_CARDS.map((card) => (
             <article
-              key={card.title}
-              className="flex flex-col justify-between rounded-[20px] bg-[#F5F6F7] p-7 sm:p-10"
+              key={card.id}
+              id={card.id}
+              className="flex scroll-mt-28 flex-col justify-between rounded-[20px] bg-[#F5F6F7] p-7 sm:p-10"
             >
               <div>
                 <Image

@@ -10,7 +10,7 @@ const FOOTER_COLUMNS = [
     links: [
       { label: "Who We Are", href: "/about" },
       { label: "Why HISS", href: "/about#about-overview" },
-      { label: "New & Resources", href: "/case-studies" },
+      { label: "Case Studies", href: "/case-studies" },
       { label: "Contact Us", href: "/contact-us" },
     ],
   },
@@ -20,39 +20,22 @@ const FOOTER_COLUMNS = [
       { label: "Asset Intelligence", href: "/solutions/asset-intelligence" },
       { label: "Planning & ERP", href: "/solutions/intelligent-planning" },
       { label: "Bespoke Solutions", href: "/solutions/bespoke-solutions" },
-      { label: "Shift-based Operations", href: "/solutions/intelligent-planning" },
     ],
   },
   {
     title: "Platform",
     links: [
       { label: "OPAS – Asset Intelligence", href: "/solutions/asset-intelligence" },
-      { label: "Case Studies", href: "/case-studies" },
-      { label: "Request a Walkthrough", href: "/contact-us" },
     ],
   },
 ];
 
+// Only profiles HISS has confirmed. Add Instagram when HISS provides the link.
 const SOCIAL_LINKS = [
   {
-    label: "Facebook",
-    href: "/under-construction",
-    icon: "/images/social-icon-1.svg",
-  },
-  {
-    label: "Instagram",
-    href: "/under-construction",
-    icon: "/images/social-icon-2.svg",
-  },
-  {
-    label: "TikTok",
-    href: "/under-construction",
-    icon: "/images/social-tiktok.svg",
-  },
-  {
-    label: "X",
-    href: "/under-construction",
-    icon: "/images/social-icon-3.svg",
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/147032770",
+    icon: "/images/social-linkedin.svg",
   },
 ];
 
@@ -63,7 +46,7 @@ export default function Footer() {
 
   return (
     <footer className="w-full bg-white px-2 pb-2 sm:px-4 sm:pb-4">
-      <div className="mx-auto flex w-full max-w-[1888px] flex-col justify-center rounded-[20px] bg-[#F1F5F8] sm:rounded-[24px] lg:min-h-[581px]">
+      <div className="mx-auto flex w-full flex-col justify-center rounded-[20px] bg-[#F1F5F8] sm:rounded-[24px] lg:min-h-[581px]">
         <div className="mx-auto flex w-full max-w-[1440px] flex-col justify-between px-6 py-12 sm:px-10 sm:py-16 lg:min-h-[421px] lg:px-12 lg:py-16">
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
             {FOOTER_COLUMNS.map((column) => (
@@ -108,10 +91,12 @@ export default function Footer() {
 
               <div className="mt-6 flex items-center gap-3">
                 {SOCIAL_LINKS.map((item) => (
-                  <Link
+                  <a
                     key={item.label}
                     href={item.href}
-                    aria-label={item.label}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`HISS on ${item.label} (opens in a new tab)`}
                     className="flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-xs transition-transform hover:scale-105"
                   >
                     <Image
@@ -121,7 +106,7 @@ export default function Footer() {
                       height={18}
                       className="h-[18px] w-[18px] object-contain"
                     />
-                  </Link>
+                  </a>
                 ))}
               </div>
             </div>

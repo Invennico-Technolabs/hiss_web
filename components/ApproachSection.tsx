@@ -63,7 +63,7 @@ export default function ApproachSection({
   ctaLabel = "Discover Our Approach",
   ctaHref = "/about",
   secondaryCtaLabel,
-  secondaryCtaHref = "/under-construction",
+  secondaryCtaHref = "/contact-us",
   image = "/images/approach-building.png",
   imageAlt = "HISS building facade",
   imageWidthClass = "lg:w-[500px] xl:w-[660px] 2xl:w-[820px]",

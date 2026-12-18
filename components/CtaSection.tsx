@@ -15,17 +15,17 @@ interface CtaSectionProps {
 }
 
 export default function CtaSection({
-  eyebrow = "Engineering Evidence",
+  eyebrow = "Get in touch",
   heading,
   body,
   primaryCtaLabel = "Get in Touch",
   primaryCtaHref = "/contact-us",
   secondaryCtaLabel,
-  secondaryCtaHref = "/under-construction",
+  secondaryCtaHref = "/contact-us",
 }: CtaSectionProps) {
   return (
     <section id="contact" className="w-full bg-white p-2 sm:p-4">
-      <div className="relative mx-auto min-h-[540px] w-full max-w-[1888px] overflow-hidden rounded-[20px] bg-[#0B1220] text-white sm:min-h-[680px] sm:rounded-[24px] lg:h-[900px]">
+      <div className="relative mx-auto min-h-[540px] w-full overflow-hidden rounded-[20px] bg-[#0B1220] text-white sm:min-h-[680px] sm:rounded-[24px] lg:h-[900px]">
         <Image
           src="/images/cta-banner.png"
           alt="Desert highway at sunset"

@@ -54,9 +54,9 @@ export default function IntelligentPlanningPage() {
           </>
         }
         primaryCtaLabel="Explore the Platform"
-        primaryCtaHref="/under-construction?page=Platform"
+        primaryCtaHref="#platform"
         secondaryCtaLabel="Request a Demo"
-        secondaryCtaHref="/under-construction?page=Request+a+Demo"
+        secondaryCtaHref="/contact-us"
       />
 
       <IntelligentPlanningOverview />
@@ -126,9 +126,9 @@ export default function IntelligentPlanningPage() {
           </div>
         }
         primaryCtaLabel="Request a Demo"
-        primaryCtaHref="/under-construction?page=Request+a+Demo"
+        primaryCtaHref="/contact-us"
         secondaryCtaLabel="Discuss Your Requirements"
-        secondaryCtaHref="/under-construction?page=Discuss+Your+Requirements"
+        secondaryCtaHref="/contact-us"
       />
 
       <Footer />

@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 export default function FatiguePlanningSection() {
   return (
     <section className="w-full bg-white px-3 py-3 sm:px-4">
-      <div className="mx-auto flex min-h-[560px] w-full max-w-[1888px] items-center rounded-[20px] bg-[#EDF2F5] px-6 py-14 sm:px-10 lg:min-h-[724px] lg:rounded-[24px] lg:px-12 lg:py-20">
+      <div className="mx-auto flex min-h-[560px] w-full items-center rounded-[20px] bg-[#EDF2F5] px-6 py-14 sm:px-10 lg:min-h-[724px] lg:rounded-[24px] lg:px-12 lg:py-20">
         <div className="mx-auto grid w-full max-w-[1564px] items-center gap-10 text-left lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:gap-14 xl:ml-auto xl:mr-0 xl:grid-cols-[566.66px_917px] xl:gap-20">
           <div className="max-w-[440px] text-left xl:max-w-[566.66px]">
             <p className="flex items-center gap-2 text-[13px] font-[450] uppercase leading-[22px] tracking-[0.12em] text-[#061426]">

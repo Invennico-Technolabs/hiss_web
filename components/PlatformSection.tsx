@@ -79,58 +79,66 @@ const PLATFORM_MODULES: PlatformModule[] = [
   },
 ];
 
-function ModuleHexagon({
-  mod,
-}: {
-  mod: PlatformModule;
-}) {
+const HEXAGON_CLIP_PATH =
+  "polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)";
+
+const CLICKABLE_MODULES = [
+  "fatigue-management",
+  "competency-management",
+  "performance",
+  "shift-reporting",
+];
+
+function ModuleHexagon({ mod }: { mod: PlatformModule }) {
   const router = useRouter();
+  const isClickable = CLICKABLE_MODULES.includes(mod.id);
 
-  const clickableModules = [
-    "fatigue-management",
-    "competency-management",
-    "performance",
-    "shift-reporting",
-  ];
-  const isClickable = clickableModules.includes(mod.id);
-
+  // The glow sits on the button and the hexagon clip on its children, because
+  // clip-path would cut the glow off. Only the clipped face takes the pointer,
+  // so the overlapping corners of neighbouring tiles don't steal clicks.
   return (
     <button
       type="button"
       onClick={() => mod.href && router.push(mod.href)}
       className={`
+        group
+        pointer-events-none
         absolute
-        flex
+        z-10
         h-[33%]
         w-[20.2%]
-        items-center
-        justify-center
         text-center
-        text-[clamp(10px,1.4vw,14px)]
+        text-[clamp(8px,2vw,12px)]
         font-medium
         leading-[1.4]
         text-[#111827]
-        transition-all
-        duration-300
+        transition-[translate,filter]
+        duration-200
         ease-out
         ${isClickable ? "cursor-pointer" : "cursor-default"}
-        hover:scale-[1.02]
-        hover:shadow-xl
+        hover:z-20
+        hover:-translate-y-0.5
+        hover:[filter:drop-shadow(0_2px_6px_rgba(0,143,219,0.3))]
         focus:outline-none
-        focus:scale-[1.02]
-        focus:shadow-xl
-        z-10
+        focus-visible:z-20
+        focus-visible:-translate-y-0.5
+        focus-visible:[filter:drop-shadow(0_2px_6px_rgba(0,143,219,0.3))]
+        motion-reduce:transition-none
+        motion-reduce:hover:translate-y-0
+        motion-reduce:focus-visible:translate-y-0
+        xl:text-[clamp(10px,1.4vw,14px)]
       `}
-      style={{
-        left: mod.position.left,
-        top: mod.position.top,
-        backgroundColor: mod.color,
-        clipPath:
-          "polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)",
-        filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.1))",
-      }}
+      style={{ left: mod.position.left, top: mod.position.top }}
     >
-      <span className="whitespace-pre-line px-2">
+      <span
+        aria-hidden="true"
+        className="absolute -inset-1 bg-[#07101F] opacity-0 group-focus-visible:opacity-100"
+        style={{ clipPath: HEXAGON_CLIP_PATH }}
+      />
+      <span
+        className="pointer-events-auto absolute inset-0 flex items-center justify-center whitespace-pre-line px-2"
+        style={{ backgroundColor: mod.color, clipPath: HEXAGON_CLIP_PATH }}
+      >
         {mod.title}
       </span>
     </button>
@@ -139,7 +147,7 @@ function ModuleHexagon({
 
 export default function PlatformSection() {
   return (
-    <section className="w-full bg-white py-12 sm:py-16 lg:py-20">
+    <section id="platform" className="w-full bg-white py-12 sm:py-16 lg:py-20">
       <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-12">
         <div className="flex items-center gap-2.5">
           <span className="relative mr-1 h-[10px] w-[34px] shrink-0" aria-hidden="true">
@@ -166,86 +174,17 @@ export default function PlatformSection() {
           requirements while providing a foundation for future capabilities.
         </p>
 
-        {/* Desktop Honeycomb Grid */}
-        <div className="mt-14 hidden xl:block">
-          <div className="mx-auto w-full max-w-[962px] overflow-hidden">
-            <div className="relative mx-auto aspect-[962/517] min-w-[620px] w-full pt-12">
-              {PLATFORM_MODULES.map((mod) => (
-                <ModuleHexagon
-                  key={mod.id}
-                  mod={mod}
-                />
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Tablet & Mobile Responsive Grid */}
-        <div className="mt-12 xl:hidden">
-          <div className="mx-auto w-full max-w-[962px] overflow-hidden">
-            <div className="relative mx-auto aspect-[962/517] min-w-[320px] w-full pt-12">
-              {PLATFORM_MODULES.map((mod) => {
-                const clickableModules = [
-                  "fatigue-management",
-                  "competency-management",
-                  "performance",
-                  "shift-reporting",
-                ];
-                const isClickable = clickableModules.includes(mod.id);
-
-                return (
-                  <button
-                    key={mod.id}
-                    type="button"
-                    onClick={() => {
-                      if (mod.href) {
-                        window.location.href = mod.href;
-                      }
-                    }}
-                    className={`
-                      absolute
-                      flex
-                      h-[33%]
-                      w-[20.2%]
-                      items-center
-                      justify-center
-                      text-center
-                      text-[clamp(8px,2vw,12px)]
-                      font-medium
-                      leading-[1.4]
-                      text-[#111827]
-                      transition-all
-                      duration-300
-                      ease-out
-                      ${isClickable ? "cursor-pointer" : "cursor-default"}
-                      hover:scale-[1.02]
-                      hover:shadow-xl
-                      focus:outline-none
-                      focus:scale-[1.02]
-                      focus:shadow-xl
-                      z-10
-                    `}
-                    style={{
-                      left: mod.position.left,
-                      top: mod.position.top,
-                      backgroundColor: mod.color,
-                      clipPath:
-                        "polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)",
-                      filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.1))",
-                    }}
-                  >
-                    <span className="whitespace-pre-line px-2">
-                      {mod.title}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+        {/* Honeycomb: vertical padding leaves room for the hover lift and glow */}
+        <div className="mx-auto mt-2 w-full max-w-[962px] overflow-hidden py-10 xl:mt-4">
+          <div className="relative mx-auto aspect-[962/517] w-full min-w-[320px]">
+            {PLATFORM_MODULES.map((mod) => (
+              <ModuleHexagon key={mod.id} mod={mod} />
+            ))}
           </div>
         </div>
 
         {/* Caption */}
-        <div className="mx-auto mt-12 max-w-[820px] text-center">
+        <div className="mx-auto mt-2 max-w-[820px] text-center">
           <p className="text-center text-[20px] font-medium leading-none tracking-[0.01em] text-[#008FDB]">
             Modular by Design. Built Around Your Operation.
           </p>

@@ -502,7 +502,11 @@ function PlanningHoneycombDiagram() {
 
 const TOTAL_STEPS = 3;
 
-export default function ProductsSection() {
+interface ProductsSectionProps {
+  heading?: string;
+}
+
+export default function ProductsSection({ heading }: ProductsSectionProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
   const dragStateRef = useRef({ isDown: false, startX: 0, startScrollLeft: 0 });
@@ -603,7 +607,22 @@ export default function ProductsSection() {
         </div>
 
         <h2 className="mt-4 text-3xl font-[450] leading-[1.2] tracking-[0.01em] text-[#0B1220] sm:text-4xl lg:min-h-[76px] lg:text-[48px] lg:leading-[76px]">
-          What We <span className="text-[#0095D9]">Develop</span>
+          {heading ? (
+            (() => {
+              const words = heading.trim().split(" ");
+              const last = words.pop();
+              return (
+                <>
+                  {words.length ? `${words.join(" ")} ` : ""}
+                  <span className="text-[#0095D9]">{last}</span>
+                </>
+              );
+            })()
+          ) : (
+            <>
+              What We <span className="text-[#0095D9]">Develop</span>
+            </>
+          )}
         </h2>
       </div>
 

@@ -1,195 +1,117 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronDown, Menu, X } from "lucide-react";
-import PillButton from "@/components/PillButton";
+import { ChevronDown, Menu, X, ArrowUpRight } from "lucide-react";
+
+const PRODUCT_ITEMS = [
+  { label: "Human Performance Engine", href: "/solutions/intelligent-planning" },
+  { label: "Asset Intelligence", href: "/solutions/asset-intelligence" },
+  { label: "Bespoke Solutions", href: "/solutions/bespoke-solutions" },
+];
 
 const NAV_ITEMS = [
   { label: "About", href: "/about" },
-  {
-    label: "Products",
-    href: "/#products",
-    hasDropdown: true,
-  },
   { label: "Services", href: "/services" },
-  { label: "Case Studies", href: "/case-studies" },
-  { label: "Contact", href: "/contact-us" },
+  { label: "Our Technology", href: "/under-construction" },
+  { label: "Insights", href: "/under-construction" },
 ];
 
-const PRODUCT_ITEMS = [
-  {
-    label: "INTELLIGENT PLANNING",
-    description: "Resources & Shift planning for safety critical operations.",
-    icon: "/images/intelligent-planning-icon.svg",
-    href: "/solutions/intelligent-planning",
-  },
-  {
-    label: "ASSET INTELLIGENCE",
-    description: "Connect assets, maintainance and operational informations.",
-    icon: "/images/asset-intelligence-icon.png",
-    href: "/solutions/asset-intelligence",
-  },
-  {
-    label: "BESPOKE SOLUTIONS",
-    description: "Software design around your business.",
-    icon: "/images/bespoke-solutions-icon.svg",
-    href: "/solutions/bespoke-solutions",
-  },
-];
-
-export default function Header({
-  variant = "dark",
-  activeItem,
-  stickyOnScroll = true,
-}: {
-  variant?: "dark" | "light";
+interface HeaderProps {
   activeItem?: string;
+  /** @deprecated header is always light now; kept for pages not yet migrated to v2 */
+  variant?: "dark" | "light";
+  /** @deprecated header is always sticky now; kept for pages not yet migrated to v2 */
   stickyOnScroll?: boolean;
-}) {
+}
+
+export default function Header({ activeItem }: HeaderProps) {
   const [productsOpen, setProductsOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    if (!stickyOnScroll) return;
-
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
-    };
-
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [stickyOnScroll]);
-
-  const isLight = variant === "light" || scrolled;
-  const textBase = isLight ? "text-[#061426]" : "text-white";
 
   return (
-    <header
-      className={`w-full z-50 transition-colors duration-200 ${
-        scrolled
-          ? "fixed inset-x-0 top-0 bg-white/95 shadow-sm backdrop-blur-md"
-          : "relative"
-      }`}
-    >
-      <div
-        className={`mx-auto flex h-[72px] w-full max-w-[1920px] items-center justify-between gap-4 px-4 sm:px-8 lg:px-12 xl:px-20 ${
-          isLight ? "sm:h-[92px]" : "sm:h-[84px]"
-        }`}
-      >
-        <Link href="/" className="shrink-0 focus:outline-none">
+    <header className="sticky top-0 z-50 w-full border-b border-hiss-line bg-white">
+      <div className="mx-auto flex min-h-[86px] w-full max-w-[1240px] items-center justify-between gap-6 px-[5%]">
+        <Link href="/" className="inline-flex shrink-0 items-center" aria-label="HISS home">
           <Image
-            src={isLight ? "/images/footer-logo.png" : "/images/logo.png"}
+            src="/images/v2/hiss-logo.svg"
             alt="HISS"
-            width={318}
-            height={52}
+            width={178}
+            height={28}
             priority
-            className="h-auto w-[170px] object-contain sm:w-[220px] lg:w-[240px] xl:h-[52px] xl:w-[318px]"
+            style={{ width: "178px", height: "auto" }}
           />
         </Link>
 
-        <div className="hidden min-h-[47px] items-center gap-5 lg:flex xl:gap-10 2xl:gap-12">
-          <nav
-            className="relative flex items-center gap-5 xl:gap-9 2xl:gap-11"
-            aria-label="Main navigation"
-          >
-            {NAV_ITEMS.map((item) => {
-              const isActive = activeItem === item.label;
-              const linkColor = isActive
-                ? "text-[#008FDB]"
-                : `${textBase} ${isLight ? "hover:text-[#008FDB]" : "hover:text-white/80"}`;
-
-              return item.hasDropdown ? (
-                <div
-                  key={item.label}
-                  onMouseEnter={() => setProductsOpen(true)}
-                  onMouseLeave={() => setProductsOpen(false)}
-                >
-                  <button
-                    type="button"
-                    onClick={() => setProductsOpen((prev) => !prev)}
-                    aria-expanded={productsOpen}
-                    className={`inline-flex cursor-pointer items-center gap-1.5 text-[16px] font-[550] leading-none tracking-[0.01em] transition-colors ${linkColor}`}
-                  >
-                    <span>{item.label}</span>
-                    <ChevronDown
-                      className={`h-3.5 w-3.5 transition-transform duration-150 ${
-                        productsOpen ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
-
-                  {productsOpen && (
-                    <div className="absolute left-0 top-full pt-4">
-                      <div className="h-[318px] w-[560px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-[24px] border border-[#E5E7EB]/80 bg-white p-[6px] shadow-2xl">
-                        <div className="flex h-full flex-col">
-                          {PRODUCT_ITEMS.map((sub) => (
-                            <Link
-                              key={sub.label}
-                              href={sub.href}
-                              onClick={() => setProductsOpen(false)}
-                              className="group flex flex-1 items-center gap-4 rounded-[18px] px-5 transition-colors hover:bg-[#F5F6F7]"
-                            >
-                              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[14px] bg-[#F5F6F7] transition-colors group-hover:bg-transparent">
-                                <Image
-                                  src={sub.icon}
-                                  alt=""
-                                  width={36}
-                                  height={36}
-                                  className="h-9 w-9 object-contain"
-                                />
-                              </span>
-                              <span className="flex flex-col gap-1">
-                                <span className="text-[18px] font-[550] uppercase leading-[28px] tracking-[0.02em] text-[#061426]">
-                                  {sub.label}
-                                </span>
-                                <span className="text-[16px] font-normal leading-[26px] tracking-[0.01em] text-[#656C75]">
-                                  {sub.description}
-                                </span>
-                              </span>
-                            </Link>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              ) : (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className={`text-[16px] font-[550] leading-none tracking-[0.01em] transition-colors ${linkColor}`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
-
-          <PillButton
-            href="/contact-us"
-            label="Discuss a project"
-            className={`h-[46px] min-w-[202px] justify-between gap-3 rounded-full pl-5 pr-[5px] text-[16px] font-[550] leading-none tracking-[0.01em] transition-colors ${
-              isLight ? "bg-[#061426] text-white" : "bg-white text-[#111827]"
+        <nav className="hidden items-center gap-7 text-[14px] font-semibold lg:flex" aria-label="Main navigation">
+          <Link
+            href="/about"
+            className={`transition-colors hover:text-hiss-blue ${
+              activeItem === "About" ? "text-hiss-blue" : "text-hiss-ink"
             }`}
-            circleClassName="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#29B6F6] text-[#0B1220]"
-            iconClassName="h-4 w-4 stroke-[2]"
-          />
-        </div>
+          >
+            About
+          </Link>
+
+          <div
+            className="relative"
+            onMouseEnter={() => setProductsOpen(true)}
+            onMouseLeave={() => setProductsOpen(false)}
+          >
+            <button
+              type="button"
+              onClick={() => setProductsOpen((prev) => !prev)}
+              aria-expanded={productsOpen}
+              className="inline-flex cursor-pointer items-center gap-1 text-hiss-ink transition-colors hover:text-hiss-blue"
+            >
+              <span>Our Products</span>
+              <ChevronDown className={`h-3.5 w-3.5 transition-transform ${productsOpen ? "rotate-180" : ""}`} />
+            </button>
+
+            {productsOpen && (
+              <div className="absolute left-[-15px] top-full min-w-[245px] bg-white p-3 shadow-[0_10px_30px_rgba(7,16,31,0.12)]">
+                {PRODUCT_ITEMS.map((item) => (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    onClick={() => setProductsOpen(false)}
+                    className="block px-2.5 py-2.5 text-hiss-ink hover:text-hiss-blue"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {NAV_ITEMS.slice(1).map((item) => (
+            <Link
+              key={item.label}
+              href={item.href}
+              className={`transition-colors hover:text-hiss-blue ${
+                activeItem === item.label ? "text-hiss-blue" : "text-hiss-ink"
+              }`}
+            >
+              {item.label}
+            </Link>
+          ))}
+
+          <Link
+            href="/contact-us"
+            className="inline-flex items-center gap-2.5 bg-hiss-blue px-[22px] py-[13px] font-semibold text-white transition-colors hover:bg-[#0e4b7c]"
+          >
+            Contact us
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </nav>
 
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className={`inline-flex h-10 w-10 items-center justify-center rounded-lg lg:hidden ${
-            isLight
-              ? "text-[#061426] hover:bg-black/5"
-              : "text-white hover:bg-white/10"
-          }`}
-          aria-label="Toggle menu"
+          className="inline-flex h-10 w-10 items-center justify-center text-hiss-ink lg:hidden"
+          aria-label="Toggle navigation"
           aria-expanded={mobileOpen}
         >
           {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -197,65 +119,62 @@ export default function Header({
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-white/10 bg-[#0b1320]/95 px-6 py-5 backdrop-blur-md lg:hidden">
-          <nav className="flex flex-col gap-3" aria-label="Mobile navigation">
-            {NAV_ITEMS.map((item) =>
-              item.hasDropdown ? (
-                <div key={item.label} className="flex flex-col gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setMobileProductsOpen((prev) => !prev)}
-                    aria-expanded={mobileProductsOpen}
-                    className="flex items-center justify-between py-1.5 text-left text-sm text-white/90 hover:text-white"
-                  >
-                    <span>{item.label}</span>
-                    <ChevronDown
-                      className={`h-4 w-4 text-white/60 transition-transform duration-150 ${
-                        mobileProductsOpen ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
-                  {mobileProductsOpen && (
-                    <div className="flex flex-col gap-2 pl-3">
-                      {PRODUCT_ITEMS.map((sub) => (
-                        <Link
-                          key={sub.label}
-                          href={sub.href}
-                          onClick={() => {
-                            setMobileProductsOpen(false);
-                            setMobileOpen(false);
-                          }}
-                          className="py-1 text-xs font-medium tracking-wide text-white/80 hover:text-white"
-                        >
-                          {sub.label}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ) : (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-between py-1.5 text-sm text-white/90 hover:text-white"
-                >
-                  <span>{item.label}</span>
-                </Link>
-              )
-            )}
-          </nav>
+        <div className="border-t border-hiss-line bg-white px-[5%] py-5 lg:hidden">
+          <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
+            <Link
+              href="/about"
+              onClick={() => setMobileOpen(false)}
+              className="py-2.5 text-[15px] font-semibold text-hiss-ink"
+            >
+              About
+            </Link>
 
-          <div className="mt-4 flex items-center justify-end border-t border-white/10 pt-4">
-            <PillButton
+            <button
+              type="button"
+              onClick={() => setMobileProductsOpen((prev) => !prev)}
+              aria-expanded={mobileProductsOpen}
+              className="flex items-center justify-between py-2.5 text-left text-[15px] font-semibold text-hiss-ink"
+            >
+              <span>Our Products</span>
+              <ChevronDown
+                className={`h-4 w-4 transition-transform ${mobileProductsOpen ? "rotate-180" : ""}`}
+              />
+            </button>
+            {mobileProductsOpen && (
+              <div className="flex flex-col gap-1 pl-4 pb-2">
+                {PRODUCT_ITEMS.map((item) => (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className="py-1.5 text-[14px] text-hiss-muted"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            )}
+
+            {NAV_ITEMS.slice(1).map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                onClick={() => setMobileOpen(false)}
+                className="py-2.5 text-[15px] font-semibold text-hiss-ink"
+              >
+                {item.label}
+              </Link>
+            ))}
+
+            <Link
               href="/contact-us"
               onClick={() => setMobileOpen(false)}
-              label="Discuss a project"
-              className="h-10 gap-2.5 rounded-full bg-white pl-4 pr-1.5 text-sm font-medium text-[#111827]"
-              circleClassName="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#22B8EE] text-[#0B1220]"
-              iconClassName="h-3.5 w-3.5 stroke-[2]"
-            />
-          </div>
+              className="mt-3 inline-flex w-fit items-center gap-2.5 bg-hiss-blue px-[22px] py-[13px] font-semibold text-white"
+            >
+              Contact us
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </nav>
         </div>
       )}
     </header>

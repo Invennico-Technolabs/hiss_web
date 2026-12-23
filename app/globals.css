@@ -1,19 +1,35 @@
-@import url("https://api.fontshare.com/v2/css?f[]=aspekta@350,400,450,500,550,600,700,850&display=swap");
 @import "tailwindcss";
 
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  /* v2 design system (HISS website redesign) */
+  --hiss-navy: #07101f;
+  --hiss-blue: #1668a8;
+  --hiss-cyan: #66d6f0;
+  --hiss-ink: #142437;
+  --hiss-muted: #526477;
+  --hiss-light: #f1f5f7;
+  --hiss-line: #dce4e9;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: "Aspekta", Arial, Helvetica, sans-serif;
+  --font-sans: var(--font-inter), Arial, Helvetica, sans-serif;
+
+  --color-hiss-navy: var(--hiss-navy);
+  --color-hiss-blue: var(--hiss-blue);
+  --color-hiss-cyan: var(--hiss-cyan);
+  --color-hiss-ink: var(--hiss-ink);
+  --color-hiss-muted: var(--hiss-muted);
+  --color-hiss-light: var(--hiss-light);
+  --color-hiss-line: var(--hiss-line);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: "Aspekta", Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
 }

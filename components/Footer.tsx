@@ -1,173 +1,79 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronUp, Mail, MapPin } from "lucide-react";
 
-const FOOTER_COLUMNS = [
-  {
-    title: "Company",
-    links: [
-      { label: "Who We Are", href: "/about" },
-      { label: "Why HISS", href: "/about#about-overview" },
-      { label: "New & Resources", href: "/case-studies" },
-      { label: "Contact Us", href: "/contact-us" },
-    ],
-  },
-  {
-    title: "Capabilities",
-    links: [
-      { label: "Asset Intelligence", href: "/solutions/asset-intelligence" },
-      { label: "Planning & ERP", href: "/solutions/intelligent-planning" },
-      { label: "Bespoke Solutions", href: "/solutions/bespoke-solutions" },
-      { label: "Shift-based Operations", href: "/solutions/intelligent-planning" },
-    ],
-  },
-  {
-    title: "Platform",
-    links: [
-      { label: "OPAS – Asset Intelligence", href: "/solutions/asset-intelligence" },
-      { label: "Case Studies", href: "/case-studies" },
-      { label: "Request a Walkthrough", href: "/contact-us" },
-    ],
-  },
+const EXPLORE_LINKS = [
+  { label: "About us", href: "/about" },
+  { label: "Our products", href: "/#products" },
+  { label: "Services", href: "/services" },
+  { label: "Our technology", href: "/under-construction" },
+  { label: "Insights", href: "/under-construction" },
 ];
 
-const SOCIAL_LINKS = [
-  {
-    label: "Facebook",
-    href: "/under-construction",
-    icon: "/images/social-icon-1.svg",
-  },
-  {
-    label: "Instagram",
-    href: "/under-construction",
-    icon: "/images/social-icon-2.svg",
-  },
-  {
-    label: "TikTok",
-    href: "/under-construction",
-    icon: "/images/social-tiktok.svg",
-  },
-  {
-    label: "X",
-    href: "/under-construction",
-    icon: "/images/social-icon-3.svg",
-  },
+const TOUCH_LINKS = [
+  { label: "Contact our team", href: "/contact-us" },
+  { label: "enquiries@hisstech.co", href: "mailto:enquiries@hisstech.co" },
+  { label: "Human Performance Engine", href: "/solutions/intelligent-planning" },
+  { label: "Asset Intelligence", href: "/solutions/asset-intelligence" },
+  { label: "Bespoke Solutions", href: "/solutions/bespoke-solutions" },
+];
+
+const LEGAL_LINKS = [
+  { label: "Privacy", href: "/privacy" },
+  { label: "Cookies", href: "/cookies" },
+  { label: "Terms", href: "/terms" },
+  { label: "Disclaimer", href: "/disclaimer" },
 ];
 
 export default function Footer() {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   return (
-    <footer className="w-full bg-white px-2 pb-2 sm:px-4 sm:pb-4">
-      <div className="mx-auto flex w-full max-w-[1888px] flex-col justify-center rounded-[20px] bg-[#F1F5F8] sm:rounded-[24px] lg:min-h-[581px]">
-        <div className="mx-auto flex w-full max-w-[1440px] flex-col justify-between px-6 py-12 sm:px-10 sm:py-16 lg:min-h-[421px] lg:px-12 lg:py-16">
-          <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
-            {FOOTER_COLUMNS.map((column) => (
-              <div key={column.title}>
-                <h3 className="min-h-[36px] text-[22px] font-[450] leading-[36px] tracking-[0.01em] text-black sm:text-[24px]">
-                  {column.title}
-                </h3>
-                <ul className="mt-5 space-y-3.5">
-                  {column.links.map((link) => (
-                    <li key={link.label}>
-                      <Link
-                        href={link.href}
-                        className="text-[16px] font-normal leading-[28px] tracking-[0.01em] text-[#656C75] transition-colors hover:text-[#061426] sm:text-[18px]"
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+    <footer className="bg-hiss-navy pb-[20px] pt-[55px] text-[#c2cfdb]">
+      <div className="mx-auto w-full max-w-[1240px] px-[5%]">
+        <div className="grid grid-cols-1 gap-[35px] sm:[grid-template-columns:1.5fr_1fr_1fr]">
+          <div>
+            <Link href="/" className="inline-flex" aria-label="HISS home">
+              <Image
+                src="/images/v2/hiss-logo.svg"
+                alt="HISS"
+                width={178}
+                height={28}
+                className="invert"
+                style={{ width: "178px", height: "auto" }}
+              />
+            </Link>
+            <p className="mt-4 text-base">Software and digital systems, designed around you.</p>
+          </div>
+
+          <div>
+            <h3 className="m-0 text-[15px] font-bold text-white">Explore HISS</h3>
+            {EXPLORE_LINKS.map((link) => (
+              <Link key={link.label} href={link.href} className="my-[7px] block text-[14px] hover:text-white">
+                {link.label}
+              </Link>
             ))}
-
-            <div>
-              <h3 className="min-h-[36px] text-[22px] font-[450] leading-[36px] tracking-[0.01em] text-black sm:text-[24px]">
-                Get in Touch
-              </h3>
-              <ul className="mt-5 space-y-3.5">
-                <li>
-                  <a
-                    href="mailto:enquiries@hisstech.co"
-                    className="inline-flex items-center gap-2.5 text-[16px] font-normal leading-[28px] tracking-[0.01em] text-[#656C75] transition-colors hover:text-[#061426] sm:text-[18px]"
-                  >
-                    <Mail className="h-4 w-4 shrink-0 text-[#656C75]" />
-                    <span>enquiries@hisstech.co</span>
-                  </a>
-                </li>
-                <li className="inline-flex items-start gap-2.5 text-[16px] font-normal leading-[28px] tracking-[0.01em] text-[#656C75] sm:text-[18px]">
-                  <MapPin className="mt-1.5 h-4 w-4 shrink-0 text-[#656C75]" />
-                  <span>Leeds, United Kingdom</span>
-                </li>
-              </ul>
-
-              <div className="mt-6 flex items-center gap-3">
-                {SOCIAL_LINKS.map((item) => (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    aria-label={item.label}
-                    className="flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-xs transition-transform hover:scale-105"
-                  >
-                    <Image
-                      src={item.icon}
-                      alt=""
-                      width={18}
-                      height={18}
-                      className="h-[18px] w-[18px] object-contain"
-                    />
-                  </Link>
-                ))}
-              </div>
-            </div>
           </div>
 
-          <div className="mt-12 border-t border-[#DCE3EA] pt-10">
-            <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-              <div>
-                <Link href="/" className="inline-block">
-                  <Image
-                    src="/images/footer-logo.png"
-                    alt="HISS"
-                    width={318}
-                    height={52}
-                    className="h-auto w-[200px] object-contain sm:w-[260px] lg:h-[52px] lg:w-[318px]"
-                  />
-                </Link>
-                <p className="mt-4 text-[12px] font-normal text-[#656C75]">
-                  © 2026 HISS • All rights reserved
-                </p>
-              </div>
-
-              <div className="flex items-center gap-4 text-[13px] text-[#656C75]">
-                <Link href="/under-construction" className="hover:text-[#061426]">
-                  Privacy Policy
-                </Link>
-                <span className="h-3.5 w-px bg-[#CBD5E1]" aria-hidden="true" />
-                <Link href="/under-construction" className="hover:text-[#061426]">
-                  Terms &amp; Conditions
-                </Link>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-6">
-                <button
-                  type="button"
-                  onClick={scrollToTop}
-                  className="inline-flex cursor-pointer items-center gap-2.5 text-[13px] font-normal text-[#656C75] transition-colors hover:text-[#061426]"
-                >
-                  <span>Back to Top</span>
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#061426] shadow-xs">
-                    <ChevronUp className="h-4 w-4" />
-                  </span>
-                </button>
-              </div>
-            </div>
+          <div>
+            <h3 className="m-0 text-[15px] font-bold text-white">Get in touch</h3>
+            {TOUCH_LINKS.map((link) => (
+              <Link key={link.label} href={link.href} className="my-[7px] block text-[14px] hover:text-white">
+                {link.label}
+              </Link>
+            ))}
           </div>
+        </div>
+
+        <div className="mt-[35px] flex flex-col gap-3 border-t border-white/20 pt-[18px] text-[12px]">
+          <span>
+            © 2026 Heavy Industry Safety Solutions Ltd · Registered in England and Wales, company no.
+            17352223 · Registered office: Leeds, United Kingdom
+          </span>
+          <span className="flex flex-wrap gap-4">
+            {LEGAL_LINKS.map((link) => (
+              <Link key={link.label} href={link.href} className="hover:text-white">
+                {link.label}
+              </Link>
+            ))}
+          </span>
         </div>
       </div>
     </footer>

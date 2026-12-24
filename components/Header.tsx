@@ -14,8 +14,8 @@ const PRODUCT_ITEMS = [
 const NAV_ITEMS = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "Our Technology", href: "/under-construction" },
-  { label: "Insights", href: "/under-construction" },
+  { label: "Our Technology", href: "/technology" },
+  { label: "Insights", href: "/insights" },
 ];
 
 interface HeaderProps {
@@ -60,15 +60,24 @@ export default function Header({ activeItem }: HeaderProps) {
             onMouseEnter={() => setProductsOpen(true)}
             onMouseLeave={() => setProductsOpen(false)}
           >
-            <button
-              type="button"
-              onClick={() => setProductsOpen((prev) => !prev)}
-              aria-expanded={productsOpen}
-              className="inline-flex cursor-pointer items-center gap-1 text-hiss-ink transition-colors hover:text-hiss-blue"
+            <span
+              className={`inline-flex items-center gap-1 transition-colors ${
+                activeItem === "Products" ? "text-hiss-blue" : "text-hiss-ink"
+              }`}
             >
-              <span>Our Products</span>
-              <ChevronDown className={`h-3.5 w-3.5 transition-transform ${productsOpen ? "rotate-180" : ""}`} />
-            </button>
+              <Link href="/products" className="hover:text-hiss-blue">
+                Our Products
+              </Link>
+              <button
+                type="button"
+                onClick={() => setProductsOpen((prev) => !prev)}
+                aria-expanded={productsOpen}
+                aria-label="Toggle products menu"
+                className="cursor-pointer hover:text-hiss-blue"
+              >
+                <ChevronDown className={`h-3.5 w-3.5 transition-transform ${productsOpen ? "rotate-180" : ""}`} />
+              </button>
+            </span>
 
             {productsOpen && (
               <div className="absolute left-[-15px] top-full min-w-[245px] bg-white p-3 shadow-[0_10px_30px_rgba(7,16,31,0.12)]">

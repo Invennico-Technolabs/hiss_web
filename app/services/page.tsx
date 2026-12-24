@@ -1,147 +1,91 @@
-import Image from "next/image";
-import Hero from "@/components/Hero";
-import ApproachSection from "@/components/ApproachSection";
-import ConsultancyServicesGrid from "@/components/ConsultancyServicesGrid";
-import ProcessSection, { type ProcessStep } from "@/components/ProcessSection";
-import CtaSection from "@/components/CtaSection";
+import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import PageHero from "@/components/v2/PageHero";
+import Breadcrumb from "@/components/v2/Breadcrumb";
+import SplitSection from "@/components/v2/SplitSection";
+import ContentSection from "@/components/v2/ContentSection";
+import ServiceScenarioTable from "@/components/v2/ServiceScenarioTable";
+import CtaBand from "@/components/v2/CtaBand";
+import Visual from "@/components/v2/Visual";
 
-const CONSULTANCY_APPROACH_STEPS: ProcessStep[] = [
+const SERVICE_SCENARIOS = [
   {
-    title: "Listen",
+    left: "ISO",
+    codes: ["9001", "14001", "45001"],
+    title: "Management systems & audit preparation",
     description:
-      "Understand the challenges, objectives and operational environment.",
-    icon: (
-      <Image
-        src="/images/consultancy-approach/listen.svg"
-        alt=""
-        width={48}
-        height={48}
-        className="h-12 w-12 object-contain"
-      />
-    ),
+      "We support the development, review and audit readiness of quality (ISO 9001), environmental (ISO 14001) and occupational health and safety (ISO 45001) management systems. We review procedures, records and evidence, identify gaps and agree practical actions with your team.",
   },
   {
-    title: "Assess",
+    left: "DMS · IMS",
+    codes: ["QMS", "SMS", "EMS"],
+    title: "Document, process & management systems",
     description:
-      "Review existing arrangements, identify opportunities and evaluate practical options.",
-    icon: (
-      <Image
-        src="/images/consultancy-approach/assess.svg"
-        alt=""
-        width={48}
-        height={48}
-        className="h-12 w-12 object-contain"
-      />
-    ),
+      "We help you develop and manage Document Management Systems (DMS), Integrated Management Systems (IMS), Quality Management Systems (QMS), Safety Management Systems (SMS) and Environmental Management Systems (EMS). We simplify document ownership, version control, access and operational workflows to make information easier to find, use and maintain.",
   },
   {
-    title: "Develop",
+    left: "Maintenance planning",
+    codes: [],
+    title: "Evidence-led intervention planning",
     description:
-      "Work collaboratively to develop improvements that fit the organisation.",
-    icon: (
-      <Image
-        src="/images/consultancy-approach/develop.svg"
-        alt=""
-        width={44}
-        height={46}
-        className="h-12 w-12 object-contain"
-      />
-    ),
+      "We support structured maintenance planning, helping your team prioritise interventions using available condition, asset and intervention records. We work with you to establish a consistent review and decision-making process.",
   },
   {
-    title: "Support",
+    left: "Asset management",
+    codes: [],
+    title: "Asset lifecycle & performance",
     description:
-      "Assist with implementation, review outcomes and support sustainable improvement.",
-    icon: (
-      <Image
-        src="/images/consultancy-approach/support.svg"
-        alt=""
-        width={48}
-        height={48}
-        className="h-12 w-12 object-contain"
-      />
-    ),
+      "We help organisations interpret asset condition and performance information, bringing maintenance history and other evidence together to support asset lifecycle decisions and improvement.",
+  },
+  {
+    left: "Railway data",
+    codes: [],
+    title: "Data management & reporting",
+    description:
+      "We help teams establish consistent data definitions, quality checks and reporting workflows across machine, survey and operational systems, so information can be interpreted and used effectively.",
+  },
+  {
+    left: "Competency & human factors",
+    codes: [],
+    title: "Workforce capability & human performance",
+    description:
+      "We support competency management frameworks, training and human factors initiatives. We work with your team to define capability requirements, review intervals, risk factors and appropriate mitigation processes.",
   },
 ];
 
 export default function ServicesPage() {
   return (
-    <div className="min-h-screen bg-white">
-      <Hero
-        activeHeaderItem="Services"
-        layout="stacked"
-        backgroundImage="/images/services-hero.jpg"
-        heightClass="lg:h-[879px]"
-        eyebrow="CONSULTANCY & SERVICES"
-        title="Experience That Makes a Difference."
-        subtitle="Practical Expertise. Smarter Processes. Better Outcomes."
-        showActions={false}
-        scrollDownHref="#services-overview"
+    <main className="min-h-screen bg-white">
+      <Header activeItem="Services" />
+      <Breadcrumb trail={[{ label: "Home", href: "/" }, { label: "Our Services" }]} />
+
+      <PageHero
+        title="Our Services"
+        description="Engineering and management expertise to support your operations."
+        backgroundImage="/images/v2/yard.jpg"
       />
 
-      <ApproachSection
-        sectionId="services-overview"
-        containerWidthClass="max-w-[1440px]"
-        contentWidthClass="lg:max-w-[640px]"
-        eyebrow={null}
-        heading={null}
-        body={
-          <p>
-            At HISS, our expertise extends beyond software development.
-            <br />
-            We combine operational experience, technical knowledge and an
-            understanding of complex, safety-critical environments to help
-            organisations improve the way they work. From operational
-            improvement and asset management to digital transformation and
-            management systems, we work alongside our clients to understand
-            their challenges and deliver practical solutions.
-          </p>
+      <SplitSection
+        eyebrow="Consultancy & support"
+        title="Practical expertise alongside our software"
+        copy="HISS combines engineering knowledge with digital transformation and management system experience, helping teams solve operational problems and build sustainable processes."
+        visual={
+          <Visual
+            src="/images/v2/connected-data-streams.jpg"
+            alt="Connected data streams for a complete asset view"
+            tag="Industrial operations"
+            contain
+          />
         }
-        highlight="We Don't Just Recommend Change. We Help Make It Work."
-        ctaLabel="Explore Our Services"
-        ctaHref="/services"
-        secondaryCtaLabel="Talk to HISS"
-        secondaryCtaHref="/contact-us"
-        image="/images/services-overview.jpg"
-        imageAlt="HISS consultancy team reviewing operational plans"
-        imageWidthClass="lg:w-[660px]"
-        imageHeightClass="lg:h-[660px]"
       />
 
-      <ConsultancyServicesGrid />
+      <ContentSection eyebrow="Our services" title="Specialist consultancy and engineering support" alt>
+        <ServiceScenarioTable items={SERVICE_SCENARIOS} />
+      </ContentSection>
 
-      <ProcessSection
-        eyebrow="Our Consultancy Approach"
-        maxWidthClass="max-w-[1440px]"
-        heading={
-          <>
-            Practical <span className="text-[#008FDB]">Advice</span>. Real{" "}
-            <span className="text-[#008FDB]">Understanding</span>. Meaningful{" "}
-            <span className="text-[#008FDB]">Outcomes</span>.
-          </>
-        }
-        steps={CONSULTANCY_APPROACH_STEPS}
-      />
+      <CtaBand />
 
-      <CtaSection
-        heading={
-          <>
-            Let&apos;s Understand Your{" "}
-            <span className="text-[#008FDB]">Challenge</span>.
-          </>
-        }
-        body={
-          <p>
-            Whether you&apos;re reviewing an operational process, developing a
-            management system, improving asset performance or exploring a digital
-            opportunity, HISS can provide practical support.
-          </p>
-        }
-        primaryCtaLabel="Discuss Your Requirements"
-        primaryCtaHref="/contact-us"
-      />
       <Footer />
-    </div>
+    </main>
   );
 }

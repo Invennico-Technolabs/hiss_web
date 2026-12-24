@@ -31,19 +31,20 @@ const DEFAULT_INSIGHTS = [
     title: "Unlocking operational data",
     description: "Why existing operational data is an untapped resource.",
     image: "/images/v2/highway.jpg",
-    href: "/under-construction",
+    href: "/insights/unlocking-operational-data",
   },
   {
     title: "Less maintenance, better performance",
     description: "How measurement and verification can support smarter interventions.",
     image: "/images/v2/tamper.jpg",
-    href: "/under-construction",
+    href: "/insights/less-maintenance-better-performance",
   },
   {
     title: "Planning around human performance",
     description: "Connecting workforce capability with operational demand.",
     image: "/images/v2/dashboard-laptop.jpg",
-    href: "/under-construction",
+    contain: true,
+    href: "/insights/planning-around-human-performance",
   },
 ];
 
@@ -58,7 +59,7 @@ export default async function Home() {
       ? insights.insights.map((item, index) => ({
           title: item.title,
           description: item.description,
-          href: item.href ?? "/under-construction",
+          href: item.href ?? "/insights",
           image: resolveMediaUrl(item.image) ?? DEFAULT_INSIGHTS[index % DEFAULT_INSIGHTS.length].image,
         }))
       : DEFAULT_INSIGHTS;
@@ -102,7 +103,7 @@ export default async function Home() {
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <SiteButton
-              href={hero?.primaryCtaHref ?? "/#products"}
+              href={hero?.primaryCtaHref ?? "/products"}
               label={hero?.primaryCtaLabel ?? "Explore our products"}
               variant="solid"
             />
@@ -136,7 +137,7 @@ export default async function Home() {
         <BenefitsGrid items={problemItems} />
         <div className="mt-8">
           <SiteButton
-            href={problems?.buttonHref ?? "/#products"}
+            href={problems?.buttonHref ?? "/products"}
             label={problems?.buttonLabel ?? "Discover our products"}
           />
         </div>
@@ -158,7 +159,7 @@ export default async function Home() {
         }
         action={
           <SiteButton
-            href={technology?.buttonHref ?? "/under-construction"}
+            href={technology?.buttonHref ?? "/technology"}
             label={technology?.buttonLabel ?? "Explore our technology"}
           />
         }

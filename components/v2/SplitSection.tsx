@@ -8,6 +8,8 @@ interface SplitSectionProps {
   visual: ReactNode;
   alt?: boolean;
   reverse?: boolean;
+  leadCopy?: boolean;
+  extraCopy?: string;
 }
 
 export default function SplitSection({
@@ -18,6 +20,8 @@ export default function SplitSection({
   visual,
   alt = false,
   reverse = false,
+  leadCopy = true,
+  extraCopy,
 }: SplitSectionProps) {
   return (
     <section className={`py-[65px] ${alt ? "bg-hiss-light" : "bg-white"}`}>
@@ -29,7 +33,16 @@ export default function SplitSection({
           <h2 className="m-0 mb-5 text-[clamp(27px,3.6vw,43px)] font-[650] leading-[1.18] tracking-[-0.022em] text-hiss-ink">
             {title}
           </h2>
-          <p className="max-w-[780px] text-[19px] leading-[1.5] text-hiss-muted">{copy}</p>
+          <p
+            className={
+              leadCopy
+                ? "max-w-[780px] text-[19px] leading-[1.5] text-hiss-muted"
+                : "text-hiss-muted"
+            }
+          >
+            {copy}
+          </p>
+          {extraCopy && <p className="mt-4 text-hiss-muted">{extraCopy}</p>}
           {action && <div className="mt-6">{action}</div>}
         </div>
         <div className={reverse ? "lg:order-1" : ""}>{visual}</div>

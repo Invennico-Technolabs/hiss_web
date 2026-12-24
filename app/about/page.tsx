@@ -53,7 +53,7 @@ export default function AboutPage() {
           performance, and bespoke software and digital systems across sectors.
         </p>
         <div className="mt-6">
-          <SiteButton href="/#products" label="Explore our products" />
+          <SiteButton href="/products" label="Explore our products" />
         </div>
       </ContentSection>
 

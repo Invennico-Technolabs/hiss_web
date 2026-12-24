@@ -3,10 +3,10 @@ import Link from "next/link";
 
 const EXPLORE_LINKS = [
   { label: "About us", href: "/about" },
-  { label: "Our products", href: "/#products" },
+  { label: "Our products", href: "/products" },
   { label: "Services", href: "/services" },
-  { label: "Our technology", href: "/under-construction" },
-  { label: "Insights", href: "/under-construction" },
+  { label: "Our technology", href: "/technology" },
+  { label: "Insights", href: "/insights" },
 ];
 
 const TOUCH_LINKS = [

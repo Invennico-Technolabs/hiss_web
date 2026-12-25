@@ -36,14 +36,14 @@ export default function Hero({
   showActions = true,
   primaryCtaLabel = "Explore Our Products",
   primaryCtaHref = "/#products",
-  secondaryCtaLabel = "Talk to HISS",
+  secondaryCtaLabel,
   secondaryCtaHref = "/contact-us",
   scrollDownHref,
   heightClass = "lg:h-[calc(100vh-32px)] lg:min-h-[680px] lg:max-h-[1048px]",
   layout = "split",
 }: HeroProps) {
   const actionsBlock = (
-    <div className="mt-7 flex min-h-[56px] w-fit max-w-full flex-wrap items-center gap-6 sm:gap-9">
+    <div className="mt-7 flex min-h-[56px] w-fit max-w-full flex-col gap-4 sm:flex-row sm:items-center sm:gap-9">
       <PillButton
         href={primaryCtaHref}
         label={primaryCtaLabel}
@@ -52,13 +52,15 @@ export default function Hero({
         iconClassName="h-5 w-5 stroke-[1.75]"
       />
 
-      <Link
-        href={secondaryCtaHref}
-        className="inline-flex items-center gap-2.5 text-[18px] font-medium leading-[26px] tracking-normal text-white transition-colors hover:text-[#35B9FF]"
-      >
-        <span>{secondaryCtaLabel}</span>
-        <ArrowRight className="h-4 w-4" />
-      </Link>
+      {secondaryCtaLabel && secondaryCtaHref && (
+        <Link
+          href={secondaryCtaHref}
+          className="inline-flex items-center gap-2.5 text-[18px] font-medium leading-[26px] tracking-normal text-white transition-colors hover:text-[#35B9FF] ml-4"
+        >
+          <span>{secondaryCtaLabel}</span>
+          <ArrowRight className="h-4 w-4" />
+        </Link>
+      )}
     </div>
   );
 
@@ -69,7 +71,7 @@ export default function Hero({
       }`}
     >
       <div
-        className={`relative mx-auto flex min-h-[640px] w-full max-w-[1888px] flex-col justify-between overflow-hidden rounded-[20px] bg-[#0B1220] text-white sm:rounded-[24px] ${heightClass}`}
+        className={`relative mx-auto flex min-h-[400px] w-full flex-col justify-between overflow-hidden rounded-[20px] bg-[#0B1220] text-white sm:min-h-[640px] sm:rounded-[24px] ${heightClass}`}
       >
         <Image
           src={backgroundImage}
@@ -89,7 +91,7 @@ export default function Hero({
           {showHeader ? <Header activeItem={activeHeaderItem} /> : null}
         </div>
 
-        <div className="relative z-10 px-5 pb-10 pt-16 sm:px-8 sm:pb-14 lg:px-12 lg:pb-16 xl:px-20 xl:pb-20">
+        <div className="relative z-10 px-5 ml-[-10px] pb-10 pt-16 sm:px-8 sm:pb-14 lg:px-12 lg:pb-16 xl:px-20 xl:pb-20">
           {layout === "stacked" ? (
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:pb-10">
               <div className="w-full max-w-[780px]">
@@ -148,19 +150,24 @@ export default function Hero({
                 </h1>
 
                 {showTagline && (
-                  <p className="mt-5 flex min-h-[29px] w-full flex-wrap items-center gap-x-4 gap-y-2 text-[16px] font-[450] leading-none tracking-[0.02em] text-[#35B9FF] sm:text-[18px] lg:text-[20px]">
-                    <span>Intelligent Software</span>
-                    <span
-                      className="inline-block h-1.5 w-1.5 rotate-45 bg-white"
-                      aria-hidden="true"
-                    />
-                    <span>Intuitive Design</span>
-                    <span
-                      className="inline-block h-1.5 w-1.5 rotate-45 bg-white"
-                      aria-hidden="true"
-                    />
-                    <span>Meaningful Outcomes</span>
-                  </p>
+                  <>
+                    <p className="mt-5 flex min-h-[29px] w-full flex-wrap items-center gap-x-4 gap-y-2 text-[16px] font-[450] leading-none tracking-[0.02em] text-[#35B9FF] sm:text-[18px] lg:text-[20px]">
+                      <span>Intelligent Software</span>
+                      <span
+                        className="inline-block h-1.5 w-1.5 rotate-45 bg-white"
+                        aria-hidden="true"
+                      />
+                      <span>Intuitive Design</span>
+                      <span
+                        className="inline-block h-1.5 w-1.5 rotate-45 bg-white"
+                        aria-hidden="true"
+                      />
+                      <span>Meaningful Outcomes</span>
+                    </p>
+                    <p className="mt-4 text-[16px] font-medium leading-[26px] tracking-[0.01em] text-white/90 sm:text-[18px] lg:text-[20px] lg:leading-[30px]">
+                      We solve complex operational challenges with software that adapts to your organisation.
+                    </p>
+                  </>
                 )}
               </div>
 

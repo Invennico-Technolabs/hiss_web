@@ -5,8 +5,9 @@ import Breadcrumb from "@/components/v2/Breadcrumb";
 import ContentSection from "@/components/v2/ContentSection";
 import InsightCards from "@/components/v2/InsightCards";
 import CtaBand from "@/components/v2/CtaBand";
+import { getAllInsights, resolveMediaUrl } from "@/lib/cms";
 
-export const ARTICLES = [
+const DEFAULT_ARTICLES = [
   {
     title: "Unlocking operational data",
     description: "Why existing operational data is an untapped resource.",
@@ -28,7 +29,20 @@ export const ARTICLES = [
   },
 ];
 
-export default function InsightsPage() {
+export default async function InsightsPage() {
+  const insights = await getAllInsights();
+
+  const articles =
+    insights.length > 0
+      ? insights.map((insight) => ({
+          title: insight.title,
+          description: insight.description,
+          image: resolveMediaUrl(insight.image) ?? "/images/v2/highway.jpg",
+          contain: insight.imageContain,
+          href: `/insights/${insight.slug}`,
+        }))
+      : DEFAULT_ARTICLES;
+
   return (
     <main className="min-h-screen bg-white">
       <Header activeItem="Insights" />
@@ -41,7 +55,7 @@ export default function InsightsPage() {
       />
 
       <ContentSection eyebrow="Editorial concepts" title="Explore our thinking">
-        <InsightCards items={ARTICLES} />
+        <InsightCards items={articles} />
       </ContentSection>
 
       <CtaBand />

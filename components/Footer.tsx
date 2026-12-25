@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import { getFooter } from "@/lib/cms";
 
-const EXPLORE_LINKS = [
+const DEFAULT_EXPLORE_LINKS = [
   { label: "About us", href: "/about" },
   { label: "Our products", href: "/products" },
   { label: "Services", href: "/services" },
@@ -9,7 +10,7 @@ const EXPLORE_LINKS = [
   { label: "Insights", href: "/insights" },
 ];
 
-const TOUCH_LINKS = [
+const DEFAULT_TOUCH_LINKS = [
   { label: "Contact our team", href: "/contact-us" },
   { label: "enquiries@hisstech.co", href: "mailto:enquiries@hisstech.co" },
   { label: "Human Performance Engine", href: "/solutions/intelligent-planning" },
@@ -17,14 +18,24 @@ const TOUCH_LINKS = [
   { label: "Bespoke Solutions", href: "/solutions/bespoke-solutions" },
 ];
 
-const LEGAL_LINKS = [
+const DEFAULT_LEGAL_LINKS = [
   { label: "Privacy", href: "/privacy" },
   { label: "Cookies", href: "/cookies" },
   { label: "Terms", href: "/terms" },
   { label: "Disclaimer", href: "/disclaimer" },
 ];
 
-export default function Footer() {
+const DEFAULT_COMPANY_LINE =
+  "© 2026 Heavy Industry Safety Solutions Ltd · Registered in England and Wales, company no. 17352223 · Registered office: Leeds, United Kingdom";
+
+export default async function Footer() {
+  const footer = await getFooter();
+
+  const exploreLinks =
+    footer?.exploreLinks && footer.exploreLinks.length > 0 ? footer.exploreLinks : DEFAULT_EXPLORE_LINKS;
+  const touchLinks = footer?.touchLinks && footer.touchLinks.length > 0 ? footer.touchLinks : DEFAULT_TOUCH_LINKS;
+  const legalLinks = footer?.legalLinks && footer.legalLinks.length > 0 ? footer.legalLinks : DEFAULT_LEGAL_LINKS;
+
   return (
     <footer className="bg-hiss-navy pb-[20px] pt-[55px] text-[#c2cfdb]">
       <div className="mx-auto w-full max-w-[1240px] px-[5%]">
@@ -40,12 +51,12 @@ export default function Footer() {
                 style={{ width: "178px", height: "auto" }}
               />
             </Link>
-            <p className="mt-4 text-base">Software and digital systems, designed around you.</p>
+            <p className="mt-4 text-base">{footer?.tagline ?? "Software and digital systems, designed around you."}</p>
           </div>
 
           <div>
             <h3 className="m-0 text-[15px] font-bold text-white">Explore HISS</h3>
-            {EXPLORE_LINKS.map((link) => (
+            {exploreLinks.map((link) => (
               <Link key={link.label} href={link.href} className="my-[7px] block text-[14px] hover:text-white">
                 {link.label}
               </Link>
@@ -54,7 +65,7 @@ export default function Footer() {
 
           <div>
             <h3 className="m-0 text-[15px] font-bold text-white">Get in touch</h3>
-            {TOUCH_LINKS.map((link) => (
+            {touchLinks.map((link) => (
               <Link key={link.label} href={link.href} className="my-[7px] block text-[14px] hover:text-white">
                 {link.label}
               </Link>
@@ -63,12 +74,9 @@ export default function Footer() {
         </div>
 
         <div className="mt-[35px] flex flex-col gap-3 border-t border-white/20 pt-[18px] text-[12px]">
-          <span>
-            © 2026 Heavy Industry Safety Solutions Ltd · Registered in England and Wales, company no.
-            17352223 · Registered office: Leeds, United Kingdom
-          </span>
+          <span>{footer?.companyLine ?? DEFAULT_COMPANY_LINE}</span>
           <span className="flex flex-wrap gap-4">
-            {LEGAL_LINKS.map((link) => (
+            {legalLinks.map((link) => (
               <Link key={link.label} href={link.href} className="hover:text-white">
                 {link.label}
               </Link>

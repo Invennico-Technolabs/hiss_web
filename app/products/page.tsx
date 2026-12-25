@@ -5,8 +5,9 @@ import Breadcrumb from "@/components/v2/Breadcrumb";
 import ContentSection from "@/components/v2/ContentSection";
 import InsightCards from "@/components/v2/InsightCards";
 import CtaBand from "@/components/v2/CtaBand";
+import { getPage, findSection, getAllProducts, resolveMediaUrl } from "@/lib/cms";
 
-const PRODUCTS = [
+const DEFAULT_PRODUCTS = [
   {
     title: "Human Performance Engine",
     description: "Connect workforce planning, competency, fatigue and operational demand.",
@@ -31,30 +32,49 @@ const PRODUCTS = [
   },
 ];
 
-export default function ProductsPage() {
+export default async function ProductsPage() {
+  const [page, products] = await Promise.all([getPage("products"), getAllProducts()]);
+
+  const hero = findSection(page, "section.page-hero");
+  const intro = findSection(page, "section.text");
+  const cta = findSection(page, "section.cta-band");
+
+  const cards =
+    products.length > 0
+      ? products.map((product) => ({
+          title: product.title,
+          description: product.tagline,
+          tag: product.cardTag ?? product.title,
+          image: resolveMediaUrl(product.cardImage) ?? "/images/v2/yard.jpg",
+          href: `/solutions/${product.slug}`,
+        }))
+      : DEFAULT_PRODUCTS;
+
   return (
     <main className="min-h-screen bg-white">
       <Header activeItem="Products" />
       <Breadcrumb trail={[{ label: "Home", href: "/" }, { label: "Our Products" }]} />
 
       <PageHero
-        title="Our Products"
-        description="Adaptable software and digital solutions built around your requirements."
-        backgroundImage="/images/v2/dashboard-laptop.jpg"
+        title={hero?.title ?? "Our Products"}
+        description={hero?.description ?? "Adaptable software and digital solutions built around your requirements."}
+        backgroundImage={resolveMediaUrl(hero?.backgroundImage) ?? "/images/v2/dashboard-laptop.jpg"}
       />
 
-      <ContentSection
-        eyebrow="Product portfolio"
-        title="Technology that solves real operational problems"
-      >
+      <ContentSection eyebrow={intro?.eyebrow ?? "Product portfolio"} title={intro?.title ?? "Technology that solves real operational problems"}>
         <p className="max-w-[780px] text-[19px] leading-[1.5] text-hiss-muted">
-          Explore our three core solution areas. Each is designed around a distinct operational
-          challenge.
+          {intro?.copy ??
+            "Explore our three core solution areas. Each is designed around a distinct operational challenge."}
         </p>
-        <InsightCards items={PRODUCTS} />
+        <InsightCards items={cards} />
       </ContentSection>
 
-      <CtaBand />
+      <CtaBand
+        heading={cta?.heading ?? undefined}
+        copy={cta?.copy ?? undefined}
+        buttonLabel={cta?.buttonLabel ?? undefined}
+        buttonHref={cta?.buttonHref ?? undefined}
+      />
 
       <Footer />
     </main>

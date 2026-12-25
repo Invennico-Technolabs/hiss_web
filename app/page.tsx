@@ -9,21 +9,12 @@ import BenefitsGrid from "@/components/v2/BenefitsGrid";
 import InsightCards from "@/components/v2/InsightCards";
 import Visual from "@/components/v2/Visual";
 import LayeredVisual from "@/components/v2/LayeredVisual";
-import { getHomePage, resolveMediaUrl } from "@/lib/cms";
+import { getPage, findSection, resolveMediaUrl } from "@/lib/cms";
 
 const DEFAULT_PROBLEMS = [
-  {
-    title: "Disconnected data",
-    description: "Bring fragmented operational information together.",
-  },
-  {
-    title: "Operational uncertainty",
-    description: "Make performance and risks easier to understand.",
-  },
-  {
-    title: "Inefficient workflows",
-    description: "Replace manual processes with purpose-built software.",
-  },
+  { title: "Disconnected data", description: "Bring fragmented operational information together." },
+  { title: "Operational uncertainty", description: "Make performance and risks easier to understand." },
+  { title: "Inefficient workflows", description: "Replace manual processes with purpose-built software." },
 ];
 
 const DEFAULT_INSIGHTS = [
@@ -49,14 +40,20 @@ const DEFAULT_INSIGHTS = [
 ];
 
 export default async function Home() {
-  const { hero, about, problems, cta, technology, insights } = await getHomePage();
+  const page = await getPage("home");
 
-  const problemItems =
-    problems?.problems && problems.problems.length > 0 ? problems.problems : DEFAULT_PROBLEMS;
+  const hero = findSection(page, "section.hero");
+  const about = findSection(page, "section.about-split");
+  const problems = findSection(page, "section.benefits");
+  const cta = findSection(page, "section.cta-band");
+  const technology = findSection(page, "section.split");
+  const insights = findSection(page, "section.insights-grid");
+
+  const problemItems = problems?.items && problems.items.length > 0 ? problems.items : DEFAULT_PROBLEMS;
 
   const insightItems =
-    insights?.insights && insights.insights.length > 0
-      ? insights.insights.map((item, index) => ({
+    insights?.items && insights.items.length > 0
+      ? insights.items.map((item, index) => ({
           title: item.title,
           description: item.description,
           href: item.href ?? "/insights",
@@ -93,12 +90,9 @@ export default async function Home() {
             {hero?.title ?? "We think differently"}
           </h1>
           <p className="mb-7 max-w-[820px] text-[20px] leading-[1.6] text-[#d7e4ed]">
+            <span className="block">{hero?.descriptionLine1 ?? "Software and digital systems simplified."}</span>
             <span className="block">
-              {hero?.descriptionLine1 ?? "Software and digital systems simplified."}
-            </span>
-            <span className="block">
-              {hero?.descriptionLine2 ??
-                "We work with you to innovate, building technology that fits you"}
+              {hero?.descriptionLine2 ?? "We work with you to innovate, building technology that fits you"}
             </span>
           </p>
           <div className="flex flex-wrap items-center gap-3">
@@ -123,17 +117,11 @@ export default async function Home() {
           about?.copy ??
           "At HISS, we make software and digital systems easy. Whether you are adopting one of our products or developing a solution of your own, we work with you to understand your requirements and the way you operate. We believe the product should fit you, not the other way around."
         }
-        action={
-          <SiteButton href={about?.buttonHref ?? "/about"} label={about?.buttonLabel ?? "About us"} />
-        }
+        action={<SiteButton href={about?.buttonHref ?? "/about"} label={about?.buttonLabel ?? "About us"} />}
         visual={<LayeredVisual tag="Connected operational data" />}
       />
 
-      <ContentSection
-        eyebrow={problems?.eyebrow ?? "What we solve"}
-        title={problems?.title ?? "Complex problems. Practical solutions."}
-        alt
-      >
+      <ContentSection eyebrow={problems?.eyebrow ?? "What we solve"} title={problems?.title ?? "Complex problems. Practical solutions."} alt>
         <BenefitsGrid items={problemItems} />
         <div className="mt-8">
           <SiteButton
@@ -167,17 +155,13 @@ export default async function Home() {
           <Visual
             src={resolveMediaUrl(technology?.image) ?? "/images/v2/dashboard-laptop.jpg"}
             alt="Analytics dashboard on a laptop"
-            tag="Analytics interface"
-            contain
+            tag={technology?.imageTag ?? "Analytics interface"}
+            contain={technology?.imageContain ?? true}
           />
         }
       />
 
-      <ContentSection
-        eyebrow={insights?.eyebrow ?? "Insights"}
-        title={insights?.title ?? "Ideas shaping digital and operational performance"}
-        alt
-      >
+      <ContentSection eyebrow={insights?.eyebrow ?? "Insights"} title={insights?.title ?? "Ideas shaping digital and operational performance"} alt>
         <InsightCards items={insightItems} />
       </ContentSection>
 

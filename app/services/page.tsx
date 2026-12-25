@@ -7,8 +7,9 @@ import ContentSection from "@/components/v2/ContentSection";
 import ServiceScenarioTable from "@/components/v2/ServiceScenarioTable";
 import CtaBand from "@/components/v2/CtaBand";
 import Visual from "@/components/v2/Visual";
+import { getPage, findSection, resolveMediaUrl } from "@/lib/cms";
 
-const SERVICE_SCENARIOS = [
+const DEFAULT_SCENARIOS = [
   {
     left: "ISO",
     codes: ["9001", "14001", "45001"],
@@ -53,37 +54,62 @@ const SERVICE_SCENARIOS = [
   },
 ];
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const page = await getPage("services");
+
+  const hero = findSection(page, "section.page-hero");
+  const consultancy = findSection(page, "section.split");
+  const table = findSection(page, "section.service-table");
+  const cta = findSection(page, "section.cta-band");
+
+  const scenarios =
+    table?.rows && table.rows.length > 0
+      ? table.rows.map((row) => ({
+          left: row.label,
+          codes: row.codes ? row.codes.split(",").map((c) => c.trim()).filter(Boolean) : [],
+          title: row.title,
+          description: row.description,
+        }))
+      : DEFAULT_SCENARIOS;
+
   return (
     <main className="min-h-screen bg-white">
       <Header activeItem="Services" />
       <Breadcrumb trail={[{ label: "Home", href: "/" }, { label: "Our Services" }]} />
 
       <PageHero
-        title="Our Services"
-        description="Engineering and management expertise to support your operations."
-        backgroundImage="/images/v2/yard.jpg"
+        title={hero?.title ?? "Our Services"}
+        description={hero?.description ?? "Engineering and management expertise to support your operations."}
+        backgroundImage={resolveMediaUrl(hero?.backgroundImage) ?? "/images/v2/yard.jpg"}
       />
 
       <SplitSection
-        eyebrow="Consultancy & support"
-        title="Practical expertise alongside our software"
-        copy="HISS combines engineering knowledge with digital transformation and management system experience, helping teams solve operational problems and build sustainable processes."
+        eyebrow={consultancy?.eyebrow ?? "Consultancy & support"}
+        title={consultancy?.title ?? "Practical expertise alongside our software"}
+        copy={
+          consultancy?.copy ??
+          "HISS combines engineering knowledge with digital transformation and management system experience, helping teams solve operational problems and build sustainable processes."
+        }
         visual={
           <Visual
-            src="/images/v2/connected-data-streams.jpg"
+            src={resolveMediaUrl(consultancy?.image) ?? "/images/v2/connected-data-streams.jpg"}
             alt="Connected data streams for a complete asset view"
-            tag="Industrial operations"
-            contain
+            tag={consultancy?.imageTag ?? "Industrial operations"}
+            contain={consultancy?.imageContain ?? true}
           />
         }
       />
 
-      <ContentSection eyebrow="Our services" title="Specialist consultancy and engineering support" alt>
-        <ServiceScenarioTable items={SERVICE_SCENARIOS} />
+      <ContentSection eyebrow={table?.eyebrow ?? "Our services"} title={table?.title ?? "Specialist consultancy and engineering support"} alt>
+        <ServiceScenarioTable items={scenarios} />
       </ContentSection>
 
-      <CtaBand />
+      <CtaBand
+        heading={cta?.heading ?? undefined}
+        copy={cta?.copy ?? undefined}
+        buttonLabel={cta?.buttonLabel ?? undefined}
+        buttonHref={cta?.buttonHref ?? undefined}
+      />
 
       <Footer />
     </main>

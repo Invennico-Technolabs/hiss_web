@@ -6,7 +6,7 @@ import ContentSection from "@/components/v2/ContentSection";
 import InsightCards from "@/components/v2/InsightCards";
 import CtaBand from "@/components/v2/CtaBand";
 
-export const ARTICLES = [
+const ARTICLES = [
   {
     title: "Unlocking operational data",
     description: "Why existing operational data is an untapped resource.",
